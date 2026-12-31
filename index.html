@@ -155,10 +155,6 @@
           <i data-lucide="user-circle" class="w-4 h-4 text-[#015185] dark:text-[#cea273]"></i>
           <span id="auth-btn-label" class="max-w-[110px] truncate">Đăng nhập</span>
         </button>
-        <button id="btn-open-add-subject" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-xs sm:text-sm font-semibold shadow-sm ring-1 ring-[#cea273]/30 transition-all">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Thêm môn</span>
-        </button>
         <button id="btn-theme-toggle" type="button" class="p-2 rounded-xl border border-[#102a6b]/15 dark:border-[#5990c0]/25 bg-white/80 dark:bg-workstation-800/80 text-[#015185] dark:text-[#cea273] hover:border-[#cea273] hover:text-[#102a6b] dark:hover:text-[#fcedd3] transition-colors" title="Đổi giao diện Sáng / Tối">
           <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
@@ -208,7 +204,7 @@
               Lộ trình ôn tập <span class="text-[#cea273]">Y1 — Y6</span>
             </h1>
             <p class="text-sm text-[#fcedd3]/85 leading-relaxed max-w-xl">
-              Khung lộ trình từ Y1 đến Y6 hiện đang để trống hoàn toàn. Bạn có thể chọn từng năm học và bấm Thêm môn để tự xây dựng danh sách môn học, sau đó đăng nhập để lưu tiến trình riêng trên đám mây.
+              Hệ thống ôn tập từ Y1 đến Y6 do quản trị viên cập nhật nội dung. Hãy đăng nhập tài khoản để gắn sao môn ưu tiên, ghi chú cá nhân và lưu tiến trình học tập riêng trên đám mây.
             </p>
           </div>
 
@@ -294,10 +290,6 @@
             <button id="ws-btn-star" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 text-xs font-semibold hover:border-[#cea273] transition-colors">
               <i data-lucide="star" class="w-4 h-4"></i>
               <span id="ws-star-label">Gắn sao</span>
-            </button>
-            <button id="ws-btn-delete-subject" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#cea273]/60 text-[#102a6b] dark:text-[#cea273] text-xs font-semibold hover:bg-[#fcedd3] dark:hover:bg-workstation-800 transition-colors">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-              <span>Xóa môn</span>
             </button>
           </div>
         </div>
@@ -406,98 +398,6 @@
           </button>
         </form>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL: Add Subject -->
-  <div id="modal-add-subject" class="hidden fixed inset-0 z-50 bg-[#060f24]/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-workstation-900 rounded-2xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 w-full max-w-md shadow-2xl overflow-hidden">
-      <div class="h-1 w-full grad-navy-sand"></div>
-      <div class="px-5 py-4 border-b border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center justify-between">
-        <h3 class="font-black text-base uppercase tracking-tight text-[#102a6b] dark:text-[#fcedd3]">Thêm môn học mới</h3>
-        <button data-close-modal="modal-add-subject" type="button" class="p-1 text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3]">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form id="form-add-subject" class="p-5 space-y-4">
-        <div>
-          <label for="input-subject-name" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Tên môn học</label>
-          <input id="input-subject-name" type="text" required placeholder="VD: Sinh học phân tử, Huyết học lâm sàng..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="input-subject-year" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Năm học</label>
-            <select id="input-subject-year" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
-              <option value="Y1">Y1 · Đại cương</option>
-              <option value="Y2">Y2 · Y học cơ sở</option>
-              <option value="Y3">Y3 · Tiền lâm sàng</option>
-              <option value="Y4">Y4 · Lâm sàng cơ bản</option>
-              <option value="Y5">Y5 · Chuyên khoa</option>
-              <option value="Y6">Y6 · Tốt nghiệp</option>
-            </select>
-          </div>
-          <div>
-            <label for="input-subject-semester" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Học kỳ</label>
-            <select id="input-subject-semester" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
-              <option value="HK1">Học kỳ 1</option>
-              <option value="HK2">Học kỳ 2</option>
-              <option value="Cả năm">Cả năm</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label for="input-subject-category" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Nhóm học phần</label>
-          <select id="input-subject-category" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
-            <option value="Kiến thức cơ bản">Kiến thức cơ bản</option>
-            <option value="Kiến thức cơ sở ngành">Kiến thức cơ sở ngành</option>
-            <option value="Kiến thức chuyên ngành">Kiến thức chuyên ngành</option>
-            <option value="Kiến thức khác">Kiến thức khác</option>
-            <option value="Học phần chuyên về kỹ năng">Học phần chuyên về kỹ năng</option>
-            <option value="Học phần đồ án/luận văn tốt nghiệp">Học phần đồ án/luận văn tốt nghiệp</option>
-          </select>
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button data-close-modal="modal-add-subject" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-[#015185] dark:text-[#5990c0] hover:bg-[#fcedd3]/60 dark:hover:bg-workstation-800">Hủy</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold grad-steel-navy text-[#fcedd3] shadow-sm">Lưu môn học</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL: Add Content Item (Doc / Quiz / Flashcard) -->
-  <div id="modal-add-item" class="hidden fixed inset-0 z-50 bg-[#060f24]/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-workstation-900 rounded-2xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 w-full max-w-md shadow-2xl overflow-hidden">
-      <div class="h-1 w-full grad-navy-sand"></div>
-      <div class="px-5 py-4 border-b border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center justify-between">
-        <h3 id="modal-item-title" class="font-black text-base uppercase tracking-tight text-[#102a6b] dark:text-[#fcedd3]">Thêm mục mới</h3>
-        <button data-close-modal="modal-add-item" type="button" class="p-1 text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3]">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form id="form-add-item" class="p-5 space-y-4">
-        <input id="input-item-type" type="hidden" value="docs" />
-        <div>
-          <label id="label-item-primary" for="input-item-primary" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Tiêu đề</label>
-          <input id="input-item-primary" type="text" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none" />
-        </div>
-        <div id="wrap-item-sub">
-          <label id="label-item-sub" for="input-item-sub" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Phân loại</label>
-          <select id="input-item-sub" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
-            <option value="Giáo trình PDF">Giáo trình PDF</option>
-            <option value="Slide bài giảng">Slide bài giảng</option>
-            <option value="Tóm tắt trọng tâm">Tóm tắt trọng tâm</option>
-            <option value="Liên kết tham khảo">Liên kết tham khảo</option>
-          </select>
-        </div>
-        <div>
-          <label id="label-item-secondary" for="input-item-secondary" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Mô tả / Nội dung</label>
-          <textarea id="input-item-secondary" rows="3" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none resize-none"></textarea>
-        </div>
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button data-close-modal="modal-add-item" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-[#015185] dark:text-[#5990c0] hover:bg-[#fcedd3]/60 dark:hover:bg-workstation-800">Hủy</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold grad-steel-navy text-[#fcedd3] shadow-sm">Thêm vào môn</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -1030,19 +930,15 @@
             container.innerHTML = `
               <div class="rounded-2xl bg-white/90 dark:bg-workstation-900/90 border border-dashed border-[#015185]/35 dark:border-[#5990c0]/35 p-10 text-center space-y-4 relative overflow-hidden">
                 <div class="w-14 h-14 rounded-2xl grad-cerulean-cream text-[#102a6b] flex items-center justify-center mx-auto shadow-sm">
-                  <i data-lucide="folder-plus" class="w-7 h-7"></i>
+                  <i data-lucide="book-open-check" class="w-7 h-7"></i>
                 </div>
                 <div class="space-y-1.5">
-                  <div class="font-mono text-[11px] uppercase tracking-widest text-[#cea273] font-bold">EMPTY WORKSPACE</div>
+                  <div class="font-mono text-[11px] uppercase tracking-widest text-[#cea273] font-bold">CHỜ CẬP NHẬT</div>
                   <h3 class="font-black text-lg text-[#102a6b] dark:text-[#fcedd3]">Chưa có môn học nào ${yearLabel}</h3>
                 </div>
                 <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] max-w-md mx-auto leading-relaxed">
-                  Danh sách hiện đang trống. Bấm nút bên dưới để thêm môn học đầu tiên cùng học kỳ và nhóm học phần tương ứng.
+                  Nội dung môn học và đề ôn tập sẽ do quản trị viên cập nhật. Người dùng chỉ có thể xem bài, gắn sao ưu tiên và lưu tiến trình cá nhân.
                 </p>
-                <button id="btn-empty-add-subject" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-md ring-1 ring-[#cea273]/40 transition-all">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Thêm môn học mới</span>
-                </button>
               </div>
             `;
           } else {
@@ -1053,7 +949,7 @@
                 </div>
                 <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Không tìm thấy môn học phù hợp</h3>
                 <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] max-w-md mx-auto">
-                  Thử đổi bộ lọc năm học, nhóm học phần hoặc thêm môn học mới vào lộ trình của bạn.
+                  Thử đổi bộ lọc năm học hoặc nhóm học phần khác.
                 </p>
                 <button id="btn-reset-filters" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl grad-steel-navy text-[#fcedd3] text-sm font-semibold">
                   <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
@@ -1188,13 +1084,6 @@
           starLabel.textContent = 'Gắn sao';
         }
 
-        const delBtn = document.getElementById('ws-btn-delete-subject');
-        if (subject.custom) {
-          delBtn.classList.remove('hidden');
-        } else {
-          delBtn.classList.add('hidden');
-        }
-
         document.getElementById('ws-count-quizzes').textContent = String(c.quizzes.length);
         document.getElementById('ws-count-docs').textContent = String(c.docs.length);
         document.getElementById('ws-count-flashcards').textContent = String(c.flashcards.length);
@@ -1229,20 +1118,14 @@
                 <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] leading-relaxed">
                   Khu vực này dành cho các bộ đề giữa kỳ, cuối kỳ và câu hỏi luyện tập (chế độ Luyện tập / Phòng thi, xáo câu không đổi đề) của môn <strong>${escapeHtml(subject.name)}</strong>.
                 </p>
-                <button data-open-item-modal="quizzes" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-sm transition-all">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Tạo khung bộ đề mới</span>
-                </button>
+
               </div>
             `;
           } else {
             panel.innerHTML = `
               <div class="flex items-center justify-between gap-3 mb-4">
                 <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Danh sách bộ đề (${c.quizzes.length})</h3>
-                <button data-open-item-modal="quizzes" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl grad-steel-navy text-[#fcedd3] text-xs font-semibold">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Thêm bộ đề</span>
-                </button>
+
               </div>
               <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                 ${c.quizzes.map(item => `
@@ -1252,9 +1135,7 @@
                       <h4 class="font-bold text-sm text-[#102a6b] dark:text-[#fcedd3] pt-1">${escapeHtml(item.title)}</h4>
                       ${item.detail ? `<p class="text-xs text-[#015185]/80 dark:text-[#5990c0]">${escapeHtml(item.detail)}</p>` : ''}
                     </div>
-                    <button data-delete-item="quizzes:${item.id}" type="button" class="p-1.5 text-[#5990c0] hover:text-[#cea273] transition-colors" title="Xóa mục này">
-                      <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
+
                   </div>
                 `).join('')}
               </div>
@@ -1269,22 +1150,16 @@
                 </div>
                 <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Chưa có tài liệu nào</h3>
                 <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] leading-relaxed">
-                  Bạn có thể thêm danh mục giáo trình, slide bài giảng, phác đồ hoặc liên kết Google Drive cho môn <strong>${escapeHtml(subject.name)}</strong> bất cứ lúc nào.
+                  Tài liệu, giáo trình và slide bài giảng của môn <strong>${escapeHtml(subject.name)}</strong> sẽ được quản trị viên cập nhật tại đây.
                 </p>
-                <button data-open-item-modal="docs" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-sm transition-all">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Thêm mục tài liệu</span>
-                </button>
+
               </div>
             `;
           } else {
             panel.innerHTML = `
               <div class="flex items-center justify-between gap-3 mb-4">
                 <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Tài liệu & Giáo trình (${c.docs.length})</h3>
-                <button data-open-item-modal="docs" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl grad-steel-navy text-[#fcedd3] text-xs font-semibold">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Thêm tài liệu</span>
-                </button>
+
               </div>
               <div class="space-y-2.5">
                 ${c.docs.map(item => `
@@ -1296,9 +1171,7 @@
                       </div>
                       ${item.detail ? `<p class="text-xs text-[#015185]/80 dark:text-[#5990c0] break-words">${escapeHtml(item.detail)}</p>` : ''}
                     </div>
-                    <button data-delete-item="docs:${item.id}" type="button" class="p-1.5 text-[#5990c0] hover:text-[#cea273] transition-colors" title="Xóa tài liệu">
-                      <i data-lucide="trash-2" class="w-4 h-4"></i>
-                    </button>
+
                   </div>
                 `).join('')}
               </div>
@@ -1313,12 +1186,9 @@
                 </div>
                 <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Chưa có thẻ ghi nhớ (Flashcards)</h3>
                 <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] leading-relaxed">
-                  Tạo các thẻ hỏi – đáp ngắn để ôn nhanh liều thuốc, tiêu chuẩn chẩn đoán hoặc thuật ngữ y khoa cho môn <strong>${escapeHtml(subject.name)}</strong>.
+                  Các thẻ ghi nhớ hỏi – đáp của môn <strong>${escapeHtml(subject.name)}</strong> sẽ được quản trị viên cập nhật tại đây.
                 </p>
-                <button data-open-item-modal="flashcards" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-sm transition-all">
-                  <i data-lucide="plus" class="w-4 h-4"></i>
-                  <span>Tạo thẻ đầu tiên</span>
-                </button>
+
               </div>
             `;
           } else {
@@ -1328,10 +1198,7 @@
                   <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Thẻ ghi nhớ (${c.flashcards.length})</h3>
                   <p class="text-xs text-[#015185]/80 dark:text-[#5990c0]">Nhấn vào từng thẻ để lật xem mặt sau</p>
                 </div>
-                <button data-open-item-modal="flashcards" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl grad-steel-navy text-[#fcedd3] text-xs font-semibold">
-                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  <span>Thêm thẻ</span>
-                </button>
+
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${c.flashcards.map(item => `
@@ -1348,9 +1215,7 @@
                         </div>
                       </div>
                     </div>
-                    <button data-delete-item="flashcards:${item.id}" type="button" class="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-white/85 dark:bg-workstation-950/85 text-[#5990c0] hover:text-[#cea273] transition-colors" title="Xóa thẻ">
-                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                    </button>
+
                   </div>
                 `).join('')}
               </div>
@@ -1408,48 +1273,6 @@
       function closeModal(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
-      }
-
-      function openItemModal(type) {
-        document.getElementById('input-item-type').value = type;
-        document.getElementById('input-item-primary').value = '';
-        document.getElementById('input-item-secondary').value = '';
-
-        const titleEl = document.getElementById('modal-item-title');
-        const lblPrimary = document.getElementById('label-item-primary');
-        const lblSecondary = document.getElementById('label-item-secondary');
-        const wrapSub = document.getElementById('wrap-item-sub');
-        const selectSub = document.getElementById('input-item-sub');
-
-        if (type === 'quizzes') {
-          titleEl.textContent = 'Tạo khung bộ đề trắc nghiệm';
-          lblPrimary.textContent = 'Tên bộ đề (VD: Đề Giữa kỳ Y26 · Lần 1)';
-          lblSecondary.textContent = 'Ghi chú nguồn đề / phạm vi chương';
-          wrapSub.classList.remove('hidden');
-          selectSub.innerHTML = `
-            <option value="Đề Giữa kỳ">Đề Giữa kỳ</option>
-            <option value="Đề Cuối kỳ">Đề Cuối kỳ</option>
-            <option value="Ngân hàng câu hỏi">Ngân hàng câu hỏi</option>
-            <option value="Ca lâm sàng">Ca lâm sàng</option>
-          `;
-        } else if (type === 'docs') {
-          titleEl.textContent = 'Thêm mục tài liệu';
-          lblPrimary.textContent = 'Tên tài liệu / Bài giảng';
-          lblSecondary.textContent = 'Mô tả hoặc đường dẫn tham khảo';
-          wrapSub.classList.remove('hidden');
-          selectSub.innerHTML = `
-            <option value="Giáo trình PDF">Giáo trình PDF</option>
-            <option value="Slide bài giảng">Slide bài giảng</option>
-            <option value="Tóm tắt trọng tâm">Tóm tắt trọng tâm</option>
-            <option value="Liên kết Drive / Web">Liên kết Drive / Web</option>
-          `;
-        } else {
-          titleEl.textContent = 'Tạo thẻ ghi nhớ (Flashcard)';
-          lblPrimary.textContent = 'Mặt trước (Câu hỏi / Thuật ngữ)';
-          lblSecondary.textContent = 'Mặt sau (Đáp án / Giải thích ngắn)';
-          wrapSub.classList.add('hidden');
-        }
-        openModal('modal-add-item');
       }
 
       function bindEvents() {
@@ -1574,16 +1397,6 @@
 
         // Subject grid delegation (open subject, toggle star, reset filters)
         document.getElementById('subjects-container').addEventListener('click', e => {
-          const emptyAddBtn = e.target.closest('#btn-empty-add-subject');
-          if (emptyAddBtn) {
-            if (ui.activeYear !== 'ALL') {
-              document.getElementById('input-subject-year').value = ui.activeYear;
-            }
-            document.getElementById('input-subject-name').value = '';
-            openModal('modal-add-subject');
-            return;
-          }
-
           const resetBtn = e.target.closest('#btn-reset-filters');
           if (resetBtn) {
             ui.activeYear = 'ALL';
@@ -1632,18 +1445,6 @@
           renderSubjectWorkspace();
         });
 
-        document.getElementById('ws-btn-delete-subject').addEventListener('click', () => {
-          if (!ui.activeSubjectId) return;
-          state.subjects = state.subjects.filter(s => s.id !== ui.activeSubjectId);
-          delete state.starred[ui.activeSubjectId];
-          delete state.content[ui.activeSubjectId];
-          saveState();
-          ui.activeSubjectId = null;
-          ui.view = 'dashboard';
-          renderApp();
-          showToast('Đã xóa môn học tùy chỉnh');
-        });
-
         // Workspace tabs
         document.querySelectorAll('.ws-tab-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1654,26 +1455,6 @@
 
         // Workspace panel delegation
         document.getElementById('ws-panel-container').addEventListener('click', e => {
-          const openItemBtn = e.target.closest('[data-open-item-modal]');
-          if (openItemBtn) {
-            openItemModal(openItemBtn.getAttribute('data-open-item-modal'));
-            return;
-          }
-
-          const delBtn = e.target.closest('[data-delete-item]');
-          if (delBtn && ui.activeSubjectId) {
-            e.stopPropagation();
-            const [bucket, itemId] = delBtn.getAttribute('data-delete-item').split(':');
-            const c = getSubjectContent(ui.activeSubjectId);
-            if (Array.isArray(c[bucket])) {
-              c[bucket] = c[bucket].filter(x => x.id !== itemId);
-              saveState();
-              renderSubjectWorkspace();
-              showToast('Đã xóa mục khỏi môn học');
-            }
-            return;
-          }
-
           const flipEl = e.target.closest('[data-flip-card]');
           if (flipEl) {
             flipEl.classList.toggle('flipped');
@@ -1693,15 +1474,6 @@
           }
         });
 
-        // Open modals
-        document.getElementById('btn-open-add-subject').addEventListener('click', () => {
-          if (ui.activeYear !== 'ALL') {
-            document.getElementById('input-subject-year').value = ui.activeYear;
-          }
-          document.getElementById('input-subject-name').value = '';
-          openModal('modal-add-subject');
-        });
-
         // Close modals
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1709,61 +1481,10 @@
           });
         });
 
-        ['modal-auth', 'modal-add-subject', 'modal-add-item'].forEach(modalId => {
+        ['modal-auth'].forEach(modalId => {
           document.getElementById(modalId).addEventListener('click', e => {
             if (e.target.id === modalId) closeModal(modalId);
           });
-        });
-
-        // Form: Add Subject
-        document.getElementById('form-add-subject').addEventListener('submit', e => {
-          e.preventDefault();
-          const name = document.getElementById('input-subject-name').value.trim();
-          const year = document.getElementById('input-subject-year').value;
-          const semester = document.getElementById('input-subject-semester').value;
-          const category = document.getElementById('input-subject-category').value;
-          if (!name) return;
-
-          const newSub = {
-            id: 'custom-' + Date.now(),
-            year,
-            semester,
-            category,
-            icon: 'book-marked',
-            name,
-            desc: 'Môn học tùy chỉnh do bạn thêm vào lộ trình ôn tập.',
-            custom: true
-          };
-          state.subjects.push(newSub);
-          saveState();
-          closeModal('modal-add-subject');
-          ui.activeYear = year;
-          ui.view = 'dashboard';
-          renderApp();
-          showToast(`Đã thêm môn "${name}" vào ${year}`);
-        });
-
-        // Form: Add Content Item
-        document.getElementById('form-add-item').addEventListener('submit', e => {
-          e.preventDefault();
-          if (!ui.activeSubjectId) return;
-          const type = document.getElementById('input-item-type').value;
-          const primary = document.getElementById('input-item-primary').value.trim();
-          const secondary = document.getElementById('input-item-secondary').value.trim();
-          const sub = document.getElementById('input-item-sub').value;
-          if (!primary) return;
-
-          const c = getSubjectContent(ui.activeSubjectId);
-          c[type].push({
-            id: 'item-' + Date.now(),
-            title: primary,
-            detail: secondary,
-            sub: type === 'flashcards' ? '' : sub
-          });
-          saveState();
-          closeModal('modal-add-item');
-          renderSubjectWorkspace();
-          showToast('Đã thêm nội dung mới vào môn học');
         });
 
       }
