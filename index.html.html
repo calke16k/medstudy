@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedStudy Y1–Y6 · Cổng Ôn Tập Ngành Y</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            navy: '#102a6b',
+            sand: '#cea273',
+            cerulean: '#015185',
+            steel: '#5990c0',
+            cream: '#fcedd3',
+            workstation: {
+              950: '#060f24',
+              900: '#0b1938',
+              800: '#122654',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --sg-navy: #102a6b;
+      --sg-sand: #cea273;
+      --sg-cerulean: #015185;
+      --sg-steel: #5990c0;
+      --sg-cream: #fcedd3;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Signature Styleguide Gradients */
+    .grad-navy-sand {
+      background: linear-gradient(115deg, #102a6b 0%, #cea273 100%);
+    }
+    .grad-steel-navy {
+      background: linear-gradient(120deg, #5990c0 0%, #102a6b 100%);
+    }
+    .grad-cerulean-cream {
+      background: linear-gradient(120deg, #015185 0%, #fcedd3 100%);
+    }
+    .hero-surface {
+      background: radial-gradient(circle at 82% 28%, rgba(89, 144, 192, 0.32) 0%, rgba(1, 81, 133, 0.45) 38%, rgba(16, 42, 107, 0.98) 78%),
+                  linear-gradient(125deg, #09183f 0%, #102a6b 52%, #015185 100%);
+    }
+
+    /* Subtle Editorial Grid Backdrop */
+    .editorial-grid {
+      background-image:
+        linear-gradient(to right, rgba(16, 42, 107, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 42, 107, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .dark .editorial-grid {
+      background-image:
+        linear-gradient(to right, rgba(89, 144, 192, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(89, 144, 192, 0.07) 1px, transparent 1px);
+    }
+
+    .card-hover {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+    }
+
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      min-height: 156px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+      text-align: center;
+      border-radius: 0.875rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body class="bg-[#faf6ee] text-[#102a6b] dark:bg-workstation-950 dark:text-[#fcedd3] font-sans antialiased min-h-screen flex flex-col editorial-grid">
+
+  <!-- Signature Top Accent Ribbon -->
+  <div class="h-1 w-full grad-navy-sand"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-[#faf6ee]/92 dark:bg-workstation-900/92 backdrop-blur-md border-b border-[#102a6b]/12 dark:border-[#5990c0]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="btn-home" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
+        <div class="w-9 h-9 rounded-xl grad-steel-navy text-[#fcedd3] flex items-center justify-center shadow-sm ring-1 ring-[#cea273]/40 group-hover:scale-105 transition-transform">
+          <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-black text-base tracking-tight text-[#102a6b] dark:text-[#fcedd3] flex items-center gap-1.5">
+            <span class="uppercase tracking-wide">MedStudy</span>
+            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#102a6b] text-[#fcedd3] dark:bg-[#cea273] dark:text-[#102a6b]">Y1–Y6</span>
+          </div>
+          <p class="font-mono text-[10px] uppercase tracking-widest text-[#015185] dark:text-[#5990c0] hidden sm:block">Clinical Study Hub</p>
+        </div>
+      </button>
+
+      <!-- Global Search -->
+      <div class="flex-1 max-w-md hidden md:block">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-[#5990c0] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="global-search"
+            type="text"
+            placeholder="Tìm môn học theo tên hoặc năm (vd: Hóa sinh, Nội khoa, Y3)..."
+            class="w-full pl-10 pr-9 py-2 text-sm rounded-xl bg-white/90 dark:bg-workstation-950/90 text-[#102a6b] dark:text-[#fcedd3] placeholder:text-[#5990c0]/80 border border-[#102a6b]/15 dark:border-[#5990c0]/25 focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none transition-colors"
+          />
+          <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3] p-0.5" aria-label="Xóa tìm kiếm">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-open-auth" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/35 bg-white/85 dark:bg-workstation-800/85 text-[#102a6b] dark:text-[#fcedd3] hover:border-[#cea273] text-xs font-semibold transition-colors">
+          <i data-lucide="user-circle" class="w-4 h-4 text-[#015185] dark:text-[#cea273]"></i>
+          <span id="auth-btn-label" class="max-w-[110px] truncate">Đăng nhập</span>
+        </button>
+        <button id="btn-open-add-subject" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-xs sm:text-sm font-semibold shadow-sm ring-1 ring-[#cea273]/30 transition-all">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Thêm môn</span>
+        </button>
+        <button id="btn-backup-modal" type="button" class="p-2 rounded-xl border border-[#102a6b]/15 dark:border-[#5990c0]/25 bg-white/80 dark:bg-workstation-800/80 text-[#015185] dark:text-[#5990c0] hover:border-[#cea273] hover:text-[#102a6b] dark:hover:text-[#fcedd3] transition-colors" title="Sao lưu / Khôi phục dữ liệu">
+          <i data-lucide="database" class="w-4 h-4"></i>
+        </button>
+        <button id="btn-theme-toggle" type="button" class="p-2 rounded-xl border border-[#102a6b]/15 dark:border-[#5990c0]/25 bg-white/80 dark:bg-workstation-800/80 text-[#015185] dark:text-[#cea273] hover:border-[#cea273] hover:text-[#102a6b] dark:hover:text-[#fcedd3] transition-colors" title="Đổi giao diện Sáng / Tối">
+          <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="px-4 pb-3 md:hidden">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-[#5990c0] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          id="mobile-search"
+          type="text"
+          placeholder="Tìm môn học (vd: Giải phẫu, Y2)..."
+          class="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-white dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] placeholder:text-[#5990c0]/80 border border-[#102a6b]/15 dark:border-[#5990c0]/25 focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="space-y-6">
+
+      <!-- Hero Banner with Futuristic Particle-Wave Mesh & Clinical Telemetry -->
+      <div class="rounded-2xl hero-surface text-[#fcedd3] p-5 sm:p-7 shadow-lg shadow-[#102a6b]/20 border border-[#5990c0]/30 relative overflow-hidden">
+        <!-- Animated 3D Particle-Wave Canvas -->
+        <canvas id="hero-wave-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+        <!-- Subtle top telemetry strip -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#5990c0]/25 font-mono text-[11px] tracking-wider uppercase text-[#fcedd3]/80">
+          <div class="flex items-center gap-2">
+            <span id="sync-dot" class="w-2 h-2 rounded-full bg-[#cea273] shadow-[0_0_8px_#cea273]"></span>
+            <span>SYS // MEDSTUDY WORKSTATION · Y1–Y6</span>
+          </div>
+          <span id="sync-status-badge" class="text-[#cea273]">LOCAL MODE</span>
+        </div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#fcedd3]/12 border border-[#cea273]/40 text-[#fcedd3] backdrop-blur-xs">
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#cea273]"></i>
+              <span>Khung chương trình Y khoa 6 năm · Đồng bộ theo tài khoản</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight uppercase leading-[1.1] text-white">
+              Lộ trình ôn tập <span class="text-[#cea273]">Y1 — Y6</span>
+            </h1>
+            <p class="text-sm text-[#fcedd3]/85 leading-relaxed max-w-xl">
+              Khung lộ trình từ Y1 đến Y6 hiện đang để trống hoàn toàn. Bạn có thể chọn từng năm học và bấm Thêm môn để tự xây dựng danh sách môn học, sau đó đăng nhập để lưu tiến trình riêng trên đám mây.
+            </p>
+          </div>
+
+          <!-- Clinical Telemetry Metrics -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+            <div class="rounded-xl bg-[#060f24]/55 backdrop-blur-md px-3.5 py-3 border border-[#5990c0]/35">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[#5990c0]">Tổng môn</div>
+              <div id="stat-total-subjects" class="font-mono text-xl sm:text-2xl font-bold text-[#fcedd3] mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-[#060f24]/55 backdrop-blur-md px-3.5 py-3 border border-[#5990c0]/35">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[#5990c0]">Có nội dung</div>
+              <div id="stat-populated-subjects" class="font-mono text-xl sm:text-2xl font-bold text-[#fcedd3] mt-0.5">0</div>
+            </div>
+            <div class="rounded-xl bg-[#060f24]/55 backdrop-blur-md px-3.5 py-3 border border-[#cea273]/45">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-[#cea273]">Ưu tiên</div>
+              <div id="stat-starred-subjects" class="font-mono text-xl sm:text-2xl font-bold text-[#cea273] mt-0.5">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Year Selector Strip (Y1 - Y6) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full bg-[#cea273]"></span>
+            <h2 class="font-mono text-xs font-bold text-[#102a6b] dark:text-[#fcedd3] uppercase tracking-widest">Chọn năm học</h2>
+          </div>
+          <span id="active-year-subtitle" class="text-xs font-medium text-[#015185] dark:text-[#5990c0]">Đang hiển thị toàn bộ lộ trình 6 năm</span>
+        </div>
+        <div id="year-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs text-[#015185] dark:text-[#5990c0]">
+          <span id="visible-count-label">Hiển thị 0 môn học</span>
+        </div>
+      </div>
+
+      <!-- Subjects Container -->
+      <div id="subjects-container" class="space-y-8">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- SUBJECT WORKSPACE VIEW -->
+    <section id="view-subject" class="hidden space-y-5">
+      <!-- Breadcrumb & Back -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button id="btn-back-dashboard" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#015185] dark:text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3] transition-colors">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Quay lại danh sách môn</span>
+        </button>
+        <div id="subject-breadcrumb" class="font-mono text-xs text-[#5990c0] flex items-center gap-1.5"></div>
+      </div>
+
+      <!-- Subject Header Card -->
+      <div class="rounded-2xl bg-white/95 dark:bg-workstation-900 border border-[#102a6b]/12 dark:border-[#5990c0]/25 p-5 sm:p-6 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 right-0 h-1 grad-cerulean-cream"></div>
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pt-1">
+          <div class="flex items-start gap-3.5">
+            <div id="ws-icon-box" class="w-12 h-12 rounded-2xl grad-steel-navy text-[#fcedd3] flex items-center justify-center shrink-0 ring-1 ring-[#cea273]/40">
+              <i data-lucide="book-open" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span id="ws-year-badge" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#102a6b] text-[#fcedd3] dark:bg-[#cea273] dark:text-[#102a6b]">Y1</span>
+                <span id="ws-category-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#fcedd3] dark:bg-workstation-800 text-[#102a6b] dark:text-[#fcedd3] border border-[#cea273]/40">Y học cơ sở</span>
+                <span id="ws-semester-badge" class="font-mono text-xs text-[#015185] dark:text-[#5990c0]">Học kỳ 1</span>
+              </div>
+              <h1 id="ws-title" class="text-xl sm:text-2xl font-black tracking-tight text-[#102a6b] dark:text-white">Tên môn học</h1>
+              <p id="ws-desc" class="text-sm text-[#015185]/85 dark:text-[#5990c0] mt-1">Không gian lưu trữ bộ đề trắc nghiệm, tài liệu và ghi chú cho môn học này.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="ws-btn-star" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 text-xs font-semibold hover:border-[#cea273] transition-colors">
+              <i data-lucide="star" class="w-4 h-4"></i>
+              <span id="ws-star-label">Gắn sao</span>
+            </button>
+            <button id="ws-btn-delete-subject" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[#cea273]/60 text-[#102a6b] dark:text-[#cea273] text-xs font-semibold hover:bg-[#fcedd3] dark:hover:bg-workstation-800 transition-colors">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              <span>Xóa môn</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Workspace Tabs -->
+        <div class="mt-6 pt-4 border-t border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button data-ws-tab="quizzes" type="button" class="ws-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap">
+            <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+            <span>Đề trắc nghiệm</span>
+            <span id="ws-count-quizzes" class="font-mono text-xs px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-white/10">0</span>
+          </button>
+          <button data-ws-tab="docs" type="button" class="ws-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Tài liệu</span>
+            <span id="ws-count-docs" class="font-mono text-xs px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-white/10">0</span>
+          </button>
+          <button data-ws-tab="flashcards" type="button" class="ws-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>Flashcards</span>
+            <span id="ws-count-flashcards" class="font-mono text-xs px-1.5 py-0.5 rounded-md bg-black/10 dark:bg-white/10">0</span>
+          </button>
+          <button data-ws-tab="notes" type="button" class="ws-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors whitespace-nowrap">
+            <i data-lucide="notebook-pen" class="w-4 h-4"></i>
+            <span>Ghi chú</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Workspace Tab Panels -->
+      <div id="ws-panel-container" class="rounded-2xl bg-white/95 dark:bg-workstation-900 border border-[#102a6b]/12 dark:border-[#5990c0]/25 p-5 sm:p-6 shadow-sm min-h-[320px]">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#102a6b]/12 dark:border-[#5990c0]/20 bg-white/75 dark:bg-workstation-900/75 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#015185] dark:text-[#5990c0]">
+      <span class="font-medium">MedStudy Y1–Y6 · Khung ôn tập cá nhân hóa cho sinh viên Y khoa</span>
+      <span id="footer-sync-note" class="font-mono text-[11px]">LOCAL STORAGE · SUPABASE CLOUD READY</span>
+    </div>
+  </footer>
+
+  <!-- MODAL: Auth (Login / Signup / Account) -->
+  <div id="modal-auth" class="hidden fixed inset-0 z-50 bg-[#060f24]/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-workstation-900 rounded-2xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="h-1 w-full grad-navy-sand"></div>
+      <div class="px-5 py-4 border-b border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center justify-between">
+        <h3 class="font-black text-base uppercase tracking-tight text-[#102a6b] dark:text-[#fcedd3]">Tài khoản & Đồng bộ đám mây</h3>
+        <button data-close-modal="modal-auth" type="button" class="p-1 text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Not Configured Notice -->
+      <div id="auth-not-configured" class="hidden p-5 space-y-3">
+        <div class="p-3.5 rounded-xl bg-[#fcedd3]/80 dark:bg-workstation-800 border border-[#cea273]/50 text-xs text-[#102a6b] dark:text-[#fcedd3] leading-relaxed">
+          <p class="font-bold mb-1">Chưa dán khóa kết nối Supabase</p>
+          <p>Để bật đăng nhập và lưu tiến trình riêng theo từng tài khoản trên Netlify, bạn chỉ cần mở file <code class="font-mono font-bold">index.html</code> và dán <strong>SUPABASE_URL</strong> cùng <strong>SUPABASE_ANON_KEY</strong> vào 2 dòng cấu hình ở đầu đoạn script.</p>
+        </div>
+        <p class="text-xs text-[#015185] dark:text-[#5990c0]">Trong lúc chưa kết nối Supabase, mọi thao tác thêm môn và ghi chú vẫn được lưu tạm trên trình duyệt này.</p>
+        <div class="flex justify-end pt-1">
+          <button data-close-modal="modal-auth" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold grad-steel-navy text-[#fcedd3]">Đã hiểu</button>
+        </div>
+      </div>
+
+      <!-- Logged In Account View -->
+      <div id="auth-account-view" class="hidden p-5 space-y-4">
+        <div class="p-4 rounded-xl bg-[#faf6ee] dark:bg-workstation-950 border border-[#102a6b]/12 dark:border-[#5990c0]/25 space-y-1">
+          <div class="font-mono text-[10px] uppercase tracking-wider text-[#cea273] font-bold">ĐANG ĐĂNG NHẬP</div>
+          <div id="auth-user-email" class="font-bold text-sm text-[#102a6b] dark:text-[#fcedd3] break-all">user@example.com</div>
+          <div id="auth-last-sync" class="font-mono text-[11px] text-[#015185] dark:text-[#5990c0]">Dữ liệu được đồng bộ tự động</div>
+        </div>
+        <div class="grid grid-cols-1 gap-2.5">
+          <button id="btn-force-sync" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl grad-steel-navy text-[#fcedd3] text-sm font-semibold">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>Đồng bộ ngay với đám mây</span>
+          </button>
+          <button id="btn-sign-out" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-[#cea273]/60 text-[#102a6b] dark:text-[#cea273] text-sm font-semibold hover:bg-[#fcedd3]/60 dark:hover:bg-workstation-800">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+            <span>Đăng xuất</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Login / Signup Form -->
+      <div id="auth-form-view" class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#faf6ee] dark:bg-workstation-950 border border-[#102a6b]/12 dark:border-[#5990c0]/20">
+          <button id="tab-auth-login" type="button" class="py-2 rounded-lg text-xs font-bold transition-colors grad-steel-navy text-[#fcedd3]">Đăng nhập</button>
+          <button id="tab-auth-signup" type="button" class="py-2 rounded-lg text-xs font-bold transition-colors text-[#015185] dark:text-[#5990c0]">Đăng ký mới</button>
+        </div>
+        <form id="form-auth" class="space-y-3.5">
+          <div>
+            <label for="input-auth-email" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Email</label>
+            <input id="input-auth-email" type="email" required placeholder="ban@example.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none" />
+          </div>
+          <div>
+            <label for="input-auth-password" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Mật khẩu (tối thiểu 6 ký tự)</label>
+            <input id="input-auth-password" type="password" required minlength="6" placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none" />
+          </div>
+          <p id="auth-error-msg" class="hidden text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-lg"></p>
+          <p id="auth-info-msg" class="hidden text-xs font-medium text-[#015185] dark:text-[#fcedd3] bg-[#fcedd3]/70 dark:bg-workstation-800 px-3 py-2 rounded-lg"></p>
+          <button id="btn-auth-submit" type="submit" class="w-full py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-sm transition-all">
+            Đăng nhập
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Subject -->
+  <div id="modal-add-subject" class="hidden fixed inset-0 z-50 bg-[#060f24]/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-workstation-900 rounded-2xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="h-1 w-full grad-navy-sand"></div>
+      <div class="px-5 py-4 border-b border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center justify-between">
+        <h3 class="font-black text-base uppercase tracking-tight text-[#102a6b] dark:text-[#fcedd3]">Thêm môn học mới</h3>
+        <button data-close-modal="modal-add-subject" type="button" class="p-1 text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-add-subject" class="p-5 space-y-4">
+        <div>
+          <label for="input-subject-name" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Tên môn học</label>
+          <input id="input-subject-name" type="text" required placeholder="VD: Sinh học phân tử, Huyết học lâm sàng..." class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="input-subject-year" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Năm học</label>
+            <select id="input-subject-year" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
+              <option value="Y1">Y1 · Đại cương</option>
+              <option value="Y2">Y2 · Y học cơ sở</option>
+              <option value="Y3">Y3 · Tiền lâm sàng</option>
+              <option value="Y4">Y4 · Lâm sàng cơ bản</option>
+              <option value="Y5">Y5 · Chuyên khoa</option>
+              <option value="Y6">Y6 · Tốt nghiệp</option>
+            </select>
+          </div>
+          <div>
+            <label for="input-subject-semester" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Học kỳ</label>
+            <select id="input-subject-semester" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
+              <option value="HK1">Học kỳ 1</option>
+              <option value="HK2">Học kỳ 2</option>
+              <option value="Cả năm">Cả năm</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="input-subject-category" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Nhóm học phần</label>
+          <select id="input-subject-category" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
+            <option value="Đại cương">Đại cương</option>
+            <option value="Y học cơ sở">Y học cơ sở</option>
+            <option value="Tiền lâm sàng">Tiền lâm sàng</option>
+            <option value="Lâm sàng">Lâm sàng</option>
+            <option value="Chuyên khoa">Chuyên khoa</option>
+            <option value="Tốt nghiệp">Tốt nghiệp & Nội trú</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button data-close-modal="modal-add-subject" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-[#015185] dark:text-[#5990c0] hover:bg-[#fcedd3]/60 dark:hover:bg-workstation-800">Hủy</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold grad-steel-navy text-[#fcedd3] shadow-sm">Lưu môn học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Content Item (Doc / Quiz / Flashcard) -->
+  <div id="modal-add-item" class="hidden fixed inset-0 z-50 bg-[#060f24]/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-workstation-900 rounded-2xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="h-1 w-full grad-navy-sand"></div>
+      <div class="px-5 py-4 border-b border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center justify-between">
+        <h3 id="modal-item-title" class="font-black text-base uppercase tracking-tight text-[#102a6b] dark:text-[#fcedd3]">Thêm mục mới</h3>
+        <button data-close-modal="modal-add-item" type="button" class="p-1 text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-add-item" class="p-5 space-y-4">
+        <input id="input-item-type" type="hidden" value="docs" />
+        <div>
+          <label id="label-item-primary" for="input-item-primary" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Tiêu đề</label>
+          <input id="input-item-primary" type="text" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none" />
+        </div>
+        <div id="wrap-item-sub">
+          <label id="label-item-sub" for="input-item-sub" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Phân loại</label>
+          <select id="input-item-sub" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
+            <option value="Giáo trình PDF">Giáo trình PDF</option>
+            <option value="Slide bài giảng">Slide bài giảng</option>
+            <option value="Tóm tắt trọng tâm">Tóm tắt trọng tâm</option>
+            <option value="Liên kết tham khảo">Liên kết tham khảo</option>
+          </select>
+        </div>
+        <div>
+          <label id="label-item-secondary" for="input-item-secondary" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Mô tả / Nội dung</label>
+          <textarea id="input-item-secondary" rows="3" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none resize-none"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button data-close-modal="modal-add-item" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-[#015185] dark:text-[#5990c0] hover:bg-[#fcedd3]/60 dark:hover:bg-workstation-800">Hủy</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold grad-steel-navy text-[#fcedd3] shadow-sm">Thêm vào môn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Backup / Restore JSON -->
+  <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-[#060f24]/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-workstation-900 rounded-2xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="h-1 w-full grad-navy-sand"></div>
+      <div class="px-5 py-4 border-b border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center justify-between">
+        <h3 class="font-black text-base uppercase tracking-tight text-[#102a6b] dark:text-[#fcedd3]">Sao lưu & Khôi phục dữ liệu</h3>
+        <button data-close-modal="modal-backup" type="button" class="p-1 text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3]">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-[#015185] dark:text-[#5990c0] leading-relaxed">
+          Xuất toàn bộ danh sách môn học, đánh dấu sao, bộ đề, tài liệu và ghi chú của bạn thành file JSON để mang sang máy khác hoặc lưu trữ lâu dài.
+        </p>
+        <div class="grid grid-cols-1 gap-2.5">
+          <button id="btn-export-json" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold transition-all">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Tải xuống bản sao lưu (.json)</span>
+          </button>
+          <label class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/35 hover:border-[#cea273] text-[#102a6b] dark:text-[#fcedd3] text-sm font-medium cursor-pointer transition-colors">
+            <i data-lucide="upload" class="w-4 h-4 text-[#015185] dark:text-[#cea273]"></i>
+            <span>Nhập lại từ file JSON</span>
+            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button id="btn-reset-default" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-[#015185] dark:text-[#cea273] hover:bg-[#fcedd3]/70 dark:hover:bg-workstation-800 transition-colors mt-1">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Xóa toàn bộ dữ liệu về trạng thái trống</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="px-4 py-2.5 rounded-xl bg-[#102a6b] dark:bg-[#fcedd3] text-[#fcedd3] dark:text-[#102a6b] text-xs sm:text-sm font-semibold shadow-xl border border-[#cea273]/50 flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-[#cea273] dark:text-[#015185] shrink-0"></i>
+      <span id="toast-message">Đã lưu thay đổi</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // CẤU HÌNH SUPABASE (Dán Project URL và Anon Key của bạn vào đây)
+      // ============================================================
+      const SUPABASE_URL = 'YOUR_SUPABASE_URL';
+      const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+      // ============================================================
+
+      const STORAGE_KEY = 'medstudy_y1_y6_state_v2';
+
+      const YEARS_META = [
+        { id: 'ALL', code: 'Tất cả', short: 'Y1–Y6', subtitle: 'Toàn bộ lộ trình 6 năm' },
+        { id: 'Y1', code: 'Y1', short: 'Năm 1', subtitle: 'Đại cương & Khoa học cơ bản' },
+        { id: 'Y2', code: 'Y2', short: 'Năm 2', subtitle: 'Y học cơ sở' },
+        { id: 'Y3', code: 'Y3', short: 'Năm 3', subtitle: 'Tiền lâm sàng & Bệnh học đại cương' },
+        { id: 'Y4', code: 'Y4', short: 'Năm 4', subtitle: 'Lâm sàng Nội – Ngoại – Sản – Nhi' },
+        { id: 'Y5', code: 'Y5', short: 'Năm 5', subtitle: 'Lâm sàng Chuyên khoa' },
+        { id: 'Y6', code: 'Y6', short: 'Năm 6', subtitle: 'Thực tập tổng hợp & Tốt nghiệp' }
+      ];
+
+      const CATEGORIES = [
+        'Tất cả',
+        'Đã gắn sao',
+        'Đại cương',
+        'Y học cơ sở',
+        'Tiền lâm sàng',
+        'Lâm sàng',
+        'Chuyên khoa',
+        'Tốt nghiệp'
+      ];
+
+      const DEFAULT_SUBJECTS = [];
+
+      const isSupabaseConfigured =
+        typeof SUPABASE_URL === 'string' &&
+        SUPABASE_URL.startsWith('https://') &&
+        typeof SUPABASE_ANON_KEY === 'string' &&
+        SUPABASE_ANON_KEY.length > 20 &&
+        window.supabase &&
+        typeof window.supabase.createClient === 'function';
+
+      let sbClient = null;
+      if (isSupabaseConfigured) {
+        try {
+          sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        } catch (e) {
+          sbClient = null;
+        }
+      }
+
+      let currentUser = null;
+      let authMode = 'login'; // 'login' | 'signup'
+      let cloudSyncTimer = null;
+
+      function createInitialState() {
+        return {
+          subjects: DEFAULT_SUBJECTS.map(s => ({ ...s, custom: false })),
+          starred: {},
+          content: {},
+          theme: 'light'
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createInitialState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.subjects)) return createInitialState();
+          return {
+            subjects: parsed.subjects,
+            starred: parsed.starred || {},
+            content: parsed.content || {},
+            theme: parsed.theme === 'dark' ? 'dark' : 'light'
+          };
+        } catch (e) {
+          return createInitialState();
+        }
+      }
+
+      function setSyncStatus(text, isCloud) {
+        const badge = document.getElementById('sync-status-badge');
+        const dot = document.getElementById('sync-dot');
+        const footerNote = document.getElementById('footer-sync-note');
+        if (badge) badge.textContent = text;
+        if (dot) {
+          dot.className = isCloud
+            ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+            : 'w-2 h-2 rounded-full bg-[#cea273] shadow-[0_0_8px_#cea273]';
+        }
+        if (footerNote) {
+          footerNote.textContent = isCloud
+            ? `CLOUD SYNC · ${currentUser ? currentUser.email : 'ONLINE'}`
+            : 'LOCAL STORAGE · SUPABASE CLOUD READY';
+        }
+      }
+
+      async function pushStateToCloud(silent) {
+        if (!sbClient || !currentUser) return;
+        setSyncStatus('ĐANG ĐỒNG BỘ...', true);
+        try {
+          const { error } = await sbClient
+            .from('user_study_state')
+            .upsert(
+              {
+                user_id: currentUser.id,
+                state_json: state,
+                updated_at: new Date().toISOString()
+              },
+              { onConflict: 'user_id' }
+            );
+          if (error) throw error;
+          const timeStr = new Date().toLocaleTimeString('vi-VN');
+          setSyncStatus(`CLOUD SYNCED · ${timeStr}`, true);
+          const lastSyncEl = document.getElementById('auth-last-sync');
+          if (lastSyncEl) lastSyncEl.textContent = `Đồng bộ gần nhất lúc ${timeStr}`;
+          if (!silent) showToast('Đã đồng bộ dữ liệu lên đám mây');
+        } catch (err) {
+          setSyncStatus('LỖI ĐỒNG BỘ (LƯU CỤC BỘ)', false);
+          if (!silent) showToast('Không thể đồng bộ đám mây, đã lưu cục bộ');
+        }
+      }
+
+      async function pullStateFromCloud() {
+        if (!sbClient || !currentUser) return;
+        setSyncStatus('ĐANG TẢI DỮ LIỆU...', true);
+        try {
+          const { data, error } = await sbClient
+            .from('user_study_state')
+            .select('state_json, updated_at')
+            .eq('user_id', currentUser.id)
+            .maybeSingle();
+
+          if (error) throw error;
+
+          if (data && data.state_json && Array.isArray(data.state_json.subjects)) {
+            state = {
+              subjects: data.state_json.subjects,
+              starred: data.state_json.starred || {},
+              content: data.state_json.content || {},
+              theme: data.state_json.theme === 'dark' ? 'dark' : 'light'
+            };
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+            applyTheme();
+            renderApp();
+            setSyncStatus('CLOUD SYNCED', true);
+          } else {
+            await pushStateToCloud(true);
+          }
+        } catch (err) {
+          setSyncStatus('LOCAL MODE', false);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage quota or sandbox restriction errors
+        }
+        if (sbClient && currentUser) {
+          if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+          cloudSyncTimer = setTimeout(() => {
+            pushStateToCloud(true);
+          }, 500);
+        }
+      }
+
+      function updateAuthUI() {
+        const btnLabel = document.getElementById('auth-btn-label');
+        const notConf = document.getElementById('auth-not-configured');
+        const accView = document.getElementById('auth-account-view');
+        const formView = document.getElementById('auth-form-view');
+        const emailEl = document.getElementById('auth-user-email');
+
+        if (!sbClient) {
+          if (btnLabel) btnLabel.textContent = 'Đăng nhập';
+          if (notConf) notConf.classList.remove('hidden');
+          if (accView) accView.classList.add('hidden');
+          if (formView) formView.classList.add('hidden');
+          setSyncStatus('LOCAL MODE', false);
+          return;
+        }
+
+        if (notConf) notConf.classList.add('hidden');
+
+        if (currentUser) {
+          const shortName = currentUser.email ? currentUser.email.split('@')[0] : 'Tài khoản';
+          if (btnLabel) btnLabel.textContent = shortName;
+          if (emailEl) emailEl.textContent = currentUser.email || '';
+          if (accView) accView.classList.remove('hidden');
+          if (formView) formView.classList.add('hidden');
+          setSyncStatus('CLOUD SYNCED', true);
+        } else {
+          if (btnLabel) btnLabel.textContent = 'Đăng nhập';
+          if (accView) accView.classList.add('hidden');
+          if (formView) formView.classList.remove('hidden');
+          setSyncStatus('LOCAL MODE', false);
+        }
+      }
+
+      function setAuthTab(mode) {
+        authMode = mode;
+        const loginTab = document.getElementById('tab-auth-login');
+        const signupTab = document.getElementById('tab-auth-signup');
+        const submitBtn = document.getElementById('btn-auth-submit');
+        const errEl = document.getElementById('auth-error-msg');
+        const infoEl = document.getElementById('auth-info-msg');
+        if (errEl) errEl.classList.add('hidden');
+        if (infoEl) infoEl.classList.add('hidden');
+
+        if (mode === 'login') {
+          loginTab.className = 'py-2 rounded-lg text-xs font-bold transition-colors grad-steel-navy text-[#fcedd3]';
+          signupTab.className = 'py-2 rounded-lg text-xs font-bold transition-colors text-[#015185] dark:text-[#5990c0]';
+          submitBtn.textContent = 'Đăng nhập';
+        } else {
+          signupTab.className = 'py-2 rounded-lg text-xs font-bold transition-colors grad-steel-navy text-[#fcedd3]';
+          loginTab.className = 'py-2 rounded-lg text-xs font-bold transition-colors text-[#015185] dark:text-[#5990c0]';
+          submitBtn.textContent = 'Tạo tài khoản mới';
+        }
+      }
+
+      async function initSupabaseSession() {
+        updateAuthUI();
+        if (!sbClient) return;
+        try {
+          const { data } = await sbClient.auth.getSession();
+          currentUser = data && data.session ? data.session.user : null;
+          updateAuthUI();
+          if (currentUser) {
+            await pullStateFromCloud();
+          }
+          sbClient.auth.onAuthStateChange(async (_event, session) => {
+            currentUser = session ? session.user : null;
+            updateAuthUI();
+            if (currentUser) {
+              await pullStateFromCloud();
+            }
+          });
+        } catch (e) {
+          updateAuthUI();
+        }
+      }
+
+      let state = loadState();
+      let ui = {
+        view: 'dashboard',
+        activeYear: 'ALL',
+        activeCategory: 'Tất cả',
+        searchQuery: '',
+        activeSubjectId: null,
+        activeWsTab: 'quizzes'
+      };
+
+      let toastTimer = null;
+      let waveRafId = null;
+
+      function initHeroWave() {
+        const canvas = document.getElementById('hero-wave-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+
+        function resizeCanvas() {
+          const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: 800, height: 240 };
+          width = Math.max(300, Math.floor(rect.width));
+          height = Math.max(180, Math.floor(rect.height));
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = width * dpr;
+          canvas.height = height * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        let t = 0;
+        function drawWave() {
+          ctx.clearRect(0, 0, width, height);
+          const cols = 38;
+          const rows = 14;
+          const startX = width * 0.42;
+          const spanX = width * 0.62;
+          const centerY = height * 0.56;
+
+          for (let r = 0; r < rows; r++) {
+            const rn = r / (rows - 1);
+            for (let c = 0; c < cols; c++) {
+              const cn = c / (cols - 1);
+              const waveA = Math.sin(cn * 5.2 + t + rn * 2.1) * 18;
+              const waveB = Math.cos(cn * 3.1 - t * 0.7 + rn * 3.4) * 11;
+              const x = startX + cn * spanX + (rn - 0.5) * 44;
+              const y = centerY + (rn - 0.5) * (height * 0.58) + waveA + waveB;
+
+              const depth = 0.25 + 0.75 * (1 - Math.abs(rn - 0.5) * 1.6);
+              const radius = 1.05 + depth * 1.35;
+
+              if ((r + c) % 7 === 0) {
+                ctx.fillStyle = `rgba(206, 162, 115, ${0.42 * depth})`;
+              } else if (cn > 0.65) {
+                ctx.fillStyle = `rgba(252, 237, 211, ${0.38 * depth})`;
+              } else {
+                ctx.fillStyle = `rgba(89, 144, 192, ${0.48 * depth})`;
+              }
+
+              ctx.beginPath();
+              ctx.arc(x, y, radius, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          t += 0.014;
+          waveRafId = requestAnimationFrame(drawWave);
+        }
+
+        if (waveRafId) cancelAnimationFrame(waveRafId);
+        drawWave();
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const label = document.getElementById('toast-message');
+        if (!toast || !label) return;
+        label.textContent = msg;
+        toast.classList.remove('translate-y-16', 'opacity-0', 'pointer-events-none');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-16', 'opacity-0', 'pointer-events-none');
+        }, 2600);
+      }
+
+      function getSubjectContent(subjectId) {
+        if (!state.content[subjectId]) {
+          state.content[subjectId] = { quizzes: [], docs: [], flashcards: [], notes: '', notesUpdatedAt: null };
+        }
+        return state.content[subjectId];
+      }
+
+      function getSubjectItemCount(subjectId) {
+        const c = state.content[subjectId];
+        if (!c) return 0;
+        const notesCount = c.notes && c.notes.trim().length > 0 ? 1 : 0;
+        return (c.quizzes?.length || 0) + (c.docs?.length || 0) + (c.flashcards?.length || 0) + notesCount;
+      }
+
+      function applyTheme() {
+        const html = document.documentElement;
+        const icon = document.getElementById('theme-icon');
+        if (state.theme === 'dark') {
+          html.classList.add('dark');
+          if (icon) icon.setAttribute('data-lucide', 'sun');
+        } else {
+          html.classList.remove('dark');
+          if (icon) icon.setAttribute('data-lucide', 'moon');
+        }
+        refreshIcons();
+      }
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderStats() {
+        const total = state.subjects.length;
+        const populated = state.subjects.filter(s => getSubjectItemCount(s.id) > 0).length;
+        const starredCount = state.subjects.filter(s => !!state.starred[s.id]).length;
+
+        const elTotal = document.getElementById('stat-total-subjects');
+        const elPop = document.getElementById('stat-populated-subjects');
+        const elStar = document.getElementById('stat-starred-subjects');
+        if (elTotal) elTotal.textContent = String(total);
+        if (elPop) elPop.textContent = String(populated);
+        if (elStar) elStar.textContent = String(starredCount);
+      }
+
+      function renderYearTabs() {
+        const container = document.getElementById('year-tabs');
+        const subEl = document.getElementById('active-year-subtitle');
+        if (!container) return;
+
+        const activeMeta = YEARS_META.find(y => y.id === ui.activeYear) || YEARS_META[0];
+        if (subEl) {
+          subEl.textContent = activeMeta.id === 'ALL'
+            ? 'Đang hiển thị toàn bộ lộ trình 6 năm'
+            : `${activeMeta.code} · ${activeMeta.subtitle}`;
+        }
+
+        container.innerHTML = YEARS_META.map(y => {
+          const isActive = ui.activeYear === y.id;
+          const count = y.id === 'ALL'
+            ? state.subjects.length
+            : state.subjects.filter(s => s.year === y.id).length;
+
+          return `
+            <button
+              type="button"
+              data-year="${y.id}"
+              class="year-tab-btn text-left p-3 rounded-xl border transition-all ${
+                isActive
+                  ? 'grad-steel-navy text-[#fcedd3] border-[#cea273]/60 shadow-md shadow-[#102a6b]/20'
+                  : 'bg-white/90 dark:bg-workstation-900 border-[#102a6b]/12 dark:border-[#5990c0]/25 hover:border-[#015185] dark:hover:border-[#cea273] text-[#102a6b] dark:text-[#fcedd3]'
+              }"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-black text-sm tracking-tight">${y.code}</span>
+                <span class="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded-md ${
+                  isActive
+                    ? 'bg-[#cea273] text-[#102a6b]'
+                    : 'bg-[#fcedd3] dark:bg-workstation-800 text-[#015185] dark:text-[#5990c0]'
+                }">${count}</span>
+              </div>
+              <div class="font-mono text-[10px] uppercase tracking-wider mt-1 truncate ${isActive ? 'text-[#fcedd3]/85' : 'text-[#5990c0]'}">
+                ${y.short}
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderCategoryFilters() {
+        const container = document.getElementById('category-filters');
+        if (!container) return;
+        container.innerHTML = CATEGORIES.map(cat => {
+          const isActive = ui.activeCategory === cat;
+          return `
+            <button
+              type="button"
+              data-category="${cat}"
+              class="cat-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border ${
+                isActive
+                  ? 'bg-[#102a6b] text-[#fcedd3] border-[#102a6b] dark:bg-[#cea273] dark:text-[#102a6b] dark:border-[#cea273]'
+                  : 'bg-white/90 dark:bg-workstation-900 text-[#015185] dark:text-[#5990c0] border-[#102a6b]/15 dark:border-[#5990c0]/25 hover:border-[#cea273]'
+              }"
+            >
+              ${cat === 'Đã gắn sao' ? '★ ' + cat : cat}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function getFilteredSubjects() {
+        const q = ui.searchQuery.trim().toLowerCase();
+        return state.subjects.filter(s => {
+          if (ui.activeYear !== 'ALL' && s.year !== ui.activeYear) return false;
+          if (ui.activeCategory === 'Đã gắn sao' && !state.starred[s.id]) return false;
+          if (ui.activeCategory !== 'Tất cả' && ui.activeCategory !== 'Đã gắn sao' && s.category !== ui.activeCategory) return false;
+          if (q) {
+            const hay = `${s.name} ${s.year} ${s.category} ${s.desc}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderSubjects() {
+        const container = document.getElementById('subjects-container');
+        const countLabel = document.getElementById('visible-count-label');
+        if (!container) return;
+
+        const filtered = getFilteredSubjects();
+        if (countLabel) {
+          countLabel.textContent = `Hiển thị ${filtered.length} môn học`;
+        }
+
+        if (filtered.length === 0) {
+          const isCompletelyEmpty = state.subjects.length === 0 || (ui.activeYear !== 'ALL' && !state.subjects.some(s => s.year === ui.activeYear) && !ui.searchQuery.trim() && ui.activeCategory === 'Tất cả');
+          const yearLabel = ui.activeYear === 'ALL' ? 'từ Y1 đến Y6' : `trong năm ${ui.activeYear}`;
+          if (isCompletelyEmpty) {
+            container.innerHTML = `
+              <div class="rounded-2xl bg-white/90 dark:bg-workstation-900/90 border border-dashed border-[#015185]/35 dark:border-[#5990c0]/35 p-10 text-center space-y-4 relative overflow-hidden">
+                <div class="w-14 h-14 rounded-2xl grad-cerulean-cream text-[#102a6b] flex items-center justify-center mx-auto shadow-sm">
+                  <i data-lucide="folder-plus" class="w-7 h-7"></i>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="font-mono text-[11px] uppercase tracking-widest text-[#cea273] font-bold">EMPTY WORKSPACE</div>
+                  <h3 class="font-black text-lg text-[#102a6b] dark:text-[#fcedd3]">Chưa có môn học nào ${yearLabel}</h3>
+                </div>
+                <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] max-w-md mx-auto leading-relaxed">
+                  Danh sách hiện đang trống. Bấm nút bên dưới để thêm môn học đầu tiên cùng học kỳ và nhóm học phần tương ứng.
+                </p>
+                <button id="btn-empty-add-subject" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-md ring-1 ring-[#cea273]/40 transition-all">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Thêm môn học mới</span>
+                </button>
+              </div>
+            `;
+          } else {
+            container.innerHTML = `
+              <div class="rounded-2xl bg-white/90 dark:bg-workstation-900/90 border border-dashed border-[#015185]/35 dark:border-[#5990c0]/35 p-10 text-center space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#fcedd3] dark:bg-workstation-800 text-[#102a6b] dark:text-[#cea273] flex items-center justify-center mx-auto">
+                  <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Không tìm thấy môn học phù hợp</h3>
+                <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] max-w-md mx-auto">
+                  Thử đổi bộ lọc năm học, nhóm học phần hoặc thêm môn học mới vào lộ trình của bạn.
+                </p>
+                <button id="btn-reset-filters" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl grad-steel-navy text-[#fcedd3] text-sm font-semibold">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                  <span>Đặt lại bộ lọc</span>
+                </button>
+              </div>
+            `;
+          }
+          refreshIcons();
+          return;
+        }
+
+        const yearsToShow = ui.activeYear === 'ALL'
+          ? ['Y1', 'Y2', 'Y3', 'Y4', 'Y5', 'Y6']
+          : [ui.activeYear];
+
+        const sectionsHtml = yearsToShow.map(yearId => {
+          const items = filtered.filter(s => s.year === yearId);
+          if (items.length === 0) return '';
+          const meta = YEARS_META.find(y => y.id === yearId);
+
+          const cardsHtml = items.map(s => {
+            const c = state.content[s.id] || { quizzes: [], docs: [], flashcards: [], notes: '' };
+            const totalItems = getSubjectItemCount(s.id);
+            const isStarred = !!state.starred[s.id];
+
+            return `
+              <article data-open-subject="${s.id}" class="subject-card card-hover cursor-pointer rounded-2xl bg-white/95 dark:bg-workstation-900 border border-[#102a6b]/12 dark:border-[#5990c0]/25 hover:border-[#cea273] dark:hover:border-[#cea273] p-4 shadow-xs hover:shadow-md flex flex-col justify-between gap-3.5 relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-0.5 grad-navy-sand opacity-75"></div>
+                <div>
+                  <div class="flex items-start justify-between gap-2 pt-1">
+                    <div class="w-10 h-10 rounded-xl bg-[#fcedd3]/80 dark:bg-workstation-800 text-[#102a6b] dark:text-[#cea273] flex items-center justify-center shrink-0 border border-[#cea273]/40">
+                      <i data-lucide="${escapeHtml(s.icon || 'book-open')}" class="w-5 h-5"></i>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#102a6b]/8 dark:bg-workstation-800 text-[#015185] dark:text-[#5990c0]">${escapeHtml(s.semester)}</span>
+                      <button
+                        type="button"
+                        data-star-id="${s.id}"
+                        class="star-toggle-btn p-1.5 rounded-lg transition-colors ${
+                          isStarred
+                            ? 'text-[#cea273] bg-[#fcedd3] dark:bg-workstation-800'
+                            : 'text-[#5990c0] hover:text-[#cea273] hover:bg-[#fcedd3]/60 dark:hover:bg-workstation-800'
+                        }"
+                        title="${isStarred ? 'Bỏ gắn sao' : 'Gắn sao ưu tiên'}"
+                      >
+                        <i data-lucide="star" class="w-4 h-4 ${isStarred ? 'fill-current' : ''}"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3] mt-3 leading-snug">${escapeHtml(s.name)}</h3>
+                  <p class="text-xs text-[#015185]/80 dark:text-[#5990c0] mt-1 line-clamp-2 leading-relaxed">${escapeHtml(s.desc)}</p>
+                </div>
+
+                <div class="pt-3 border-t border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 font-mono text-[11px] text-[#015185] dark:text-[#5990c0]">
+                    <span class="inline-flex items-center gap-1">
+                      <i data-lucide="clipboard-check" class="w-3.5 h-3.5"></i>${c.quizzes.length}
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                      <i data-lucide="file-text" class="w-3.5 h-3.5"></i>${c.docs.length}
+                    </span>
+                    <span class="inline-flex items-center gap-1">
+                      <i data-lucide="layers" class="w-3.5 h-3.5"></i>${c.flashcards.length}
+                    </span>
+                  </div>
+                  ${
+                    totalItems === 0
+                      ? '<span class="font-mono text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#fcedd3]/80 dark:bg-workstation-800 text-[#015185] dark:text-[#5990c0]">Chưa có tài liệu</span>'
+                      : `<span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#015185] text-[#fcedd3] dark:bg-[#cea273] dark:text-[#102a6b]">${totalItems} mục</span>`
+                  }
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          return `
+            <div class="space-y-3.5">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-[#102a6b]/12 dark:border-[#5990c0]/25">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-[#102a6b] text-[#fcedd3] dark:bg-[#cea273] dark:text-[#102a6b] text-xs font-black tracking-wide">${meta.code}</span>
+                  <div>
+                    <h3 class="font-black text-base uppercase tracking-tight text-[#102a6b] dark:text-[#fcedd3] leading-tight">${meta.subtitle}</h3>
+                  </div>
+                </div>
+                <span class="font-mono text-xs font-semibold text-[#015185] dark:text-[#5990c0]">${items.length} môn</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${cardsHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = sectionsHtml;
+        refreshIcons();
+      }
+
+      function renderSubjectWorkspace() {
+        const subject = state.subjects.find(s => s.id === ui.activeSubjectId);
+        if (!subject) {
+          ui.view = 'dashboard';
+          renderApp();
+          return;
+        }
+
+        const c = getSubjectContent(subject.id);
+        const isStarred = !!state.starred[subject.id];
+
+        document.getElementById('subject-breadcrumb').innerHTML = `
+          <span>Trang chủ</span>
+          <span>/</span>
+          <span class="font-bold text-[#102a6b] dark:text-[#cea273]">${escapeHtml(subject.year)}</span>
+          <span>/</span>
+          <span class="text-[#015185] dark:text-[#fcedd3] font-semibold">${escapeHtml(subject.name)}</span>
+        `;
+
+        document.getElementById('ws-icon-box').innerHTML = `<i data-lucide="${escapeHtml(subject.icon || 'book-open')}" class="w-6 h-6"></i>`;
+        document.getElementById('ws-year-badge').textContent = subject.year;
+        document.getElementById('ws-category-badge').textContent = subject.category;
+        document.getElementById('ws-semester-badge').textContent = subject.semester;
+        document.getElementById('ws-title').textContent = subject.name;
+        document.getElementById('ws-desc').textContent = subject.desc || 'Không gian lưu trữ bộ đề trắc nghiệm, tài liệu và ghi chú cho môn học này.';
+
+        const starBtn = document.getElementById('ws-btn-star');
+        const starLabel = document.getElementById('ws-star-label');
+        if (isStarred) {
+          starBtn.classList.add('border-[#cea273]', 'bg-[#fcedd3]', 'dark:bg-workstation-800', 'text-[#102a6b]', 'dark:text-[#cea273]');
+          starLabel.textContent = 'Đã gắn sao';
+        } else {
+          starBtn.classList.remove('border-[#cea273]', 'bg-[#fcedd3]', 'dark:bg-workstation-800', 'text-[#102a6b]', 'dark:text-[#cea273]');
+          starLabel.textContent = 'Gắn sao';
+        }
+
+        const delBtn = document.getElementById('ws-btn-delete-subject');
+        if (subject.custom) {
+          delBtn.classList.remove('hidden');
+        } else {
+          delBtn.classList.add('hidden');
+        }
+
+        document.getElementById('ws-count-quizzes').textContent = String(c.quizzes.length);
+        document.getElementById('ws-count-docs').textContent = String(c.docs.length);
+        document.getElementById('ws-count-flashcards').textContent = String(c.flashcards.length);
+
+        document.querySelectorAll('.ws-tab-btn').forEach(btn => {
+          const isTabActive = btn.getAttribute('data-ws-tab') === ui.activeWsTab;
+          if (isTabActive) {
+            btn.classList.add('grad-steel-navy', 'text-[#fcedd3]');
+            btn.classList.remove('text-[#015185]', 'dark:text-[#5990c0]', 'hover:bg-[#fcedd3]/60', 'dark:hover:bg-workstation-800');
+          } else {
+            btn.classList.remove('grad-steel-navy', 'text-[#fcedd3]');
+            btn.classList.add('text-[#015185]', 'dark:text-[#5990c0]', 'hover:bg-[#fcedd3]/60', 'dark:hover:bg-workstation-800');
+          }
+        });
+
+        renderWorkspacePanel(subject, c);
+        refreshIcons();
+      }
+
+      function renderWorkspacePanel(subject, c) {
+        const panel = document.getElementById('ws-panel-container');
+        if (!panel) return;
+
+        if (ui.activeWsTab === 'quizzes') {
+          if (c.quizzes.length === 0) {
+            panel.innerHTML = `
+              <div class="py-10 text-center space-y-3.5 max-w-md mx-auto">
+                <div class="w-14 h-14 rounded-2xl grad-cerulean-cream text-[#102a6b] flex items-center justify-center mx-auto">
+                  <i data-lucide="clipboard-check" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Chưa có bộ đề trắc nghiệm</h3>
+                <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] leading-relaxed">
+                  Khu vực này dành cho các bộ đề giữa kỳ, cuối kỳ và câu hỏi luyện tập (chế độ Luyện tập / Phòng thi, xáo câu không đổi đề) của môn <strong>${escapeHtml(subject.name)}</strong>.
+                </p>
+                <button data-open-item-modal="quizzes" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-sm transition-all">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Tạo khung bộ đề mới</span>
+                </button>
+              </div>
+            `;
+          } else {
+            panel.innerHTML = `
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Danh sách bộ đề (${c.quizzes.length})</h3>
+                <button data-open-item-modal="quizzes" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl grad-steel-navy text-[#fcedd3] text-xs font-semibold">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Thêm bộ đề</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                ${c.quizzes.map(item => `
+                  <div class="p-4 rounded-xl border border-[#102a6b]/12 dark:border-[#5990c0]/25 bg-[#faf6ee]/70 dark:bg-workstation-950/60 flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                      <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#fcedd3] dark:bg-workstation-800 text-[#015185] dark:text-[#cea273]">${escapeHtml(item.sub || 'Bộ đề ôn tập')}</span>
+                      <h4 class="font-bold text-sm text-[#102a6b] dark:text-[#fcedd3] pt-1">${escapeHtml(item.title)}</h4>
+                      ${item.detail ? `<p class="text-xs text-[#015185]/80 dark:text-[#5990c0]">${escapeHtml(item.detail)}</p>` : ''}
+                    </div>
+                    <button data-delete-item="quizzes:${item.id}" type="button" class="p-1.5 text-[#5990c0] hover:text-[#cea273] transition-colors" title="Xóa mục này">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        } else if (ui.activeWsTab === 'docs') {
+          if (c.docs.length === 0) {
+            panel.innerHTML = `
+              <div class="py-10 text-center space-y-3.5 max-w-md mx-auto">
+                <div class="w-14 h-14 rounded-2xl grad-cerulean-cream text-[#102a6b] flex items-center justify-center mx-auto">
+                  <i data-lucide="folder-open" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Chưa có tài liệu nào</h3>
+                <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] leading-relaxed">
+                  Bạn có thể thêm danh mục giáo trình, slide bài giảng, phác đồ hoặc liên kết Google Drive cho môn <strong>${escapeHtml(subject.name)}</strong> bất cứ lúc nào.
+                </p>
+                <button data-open-item-modal="docs" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-sm transition-all">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Thêm mục tài liệu</span>
+                </button>
+              </div>
+            `;
+          } else {
+            panel.innerHTML = `
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Tài liệu & Giáo trình (${c.docs.length})</h3>
+                <button data-open-item-modal="docs" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl grad-steel-navy text-[#fcedd3] text-xs font-semibold">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Thêm tài liệu</span>
+                </button>
+              </div>
+              <div class="space-y-2.5">
+                ${c.docs.map(item => `
+                  <div class="p-4 rounded-xl border border-[#102a6b]/12 dark:border-[#5990c0]/25 bg-[#faf6ee]/70 dark:bg-workstation-950/60 flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#fcedd3] dark:bg-workstation-800 text-[#015185] dark:text-[#cea273]">${escapeHtml(item.sub || 'Tài liệu')}</span>
+                        <h4 class="font-bold text-sm text-[#102a6b] dark:text-[#fcedd3]">${escapeHtml(item.title)}</h4>
+                      </div>
+                      ${item.detail ? `<p class="text-xs text-[#015185]/80 dark:text-[#5990c0] break-words">${escapeHtml(item.detail)}</p>` : ''}
+                    </div>
+                    <button data-delete-item="docs:${item.id}" type="button" class="p-1.5 text-[#5990c0] hover:text-[#cea273] transition-colors" title="Xóa tài liệu">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        } else if (ui.activeWsTab === 'flashcards') {
+          if (c.flashcards.length === 0) {
+            panel.innerHTML = `
+              <div class="py-10 text-center space-y-3.5 max-w-md mx-auto">
+                <div class="w-14 h-14 rounded-2xl grad-cerulean-cream text-[#102a6b] flex items-center justify-center mx-auto">
+                  <i data-lucide="layers" class="w-7 h-7"></i>
+                </div>
+                <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Chưa có thẻ ghi nhớ (Flashcards)</h3>
+                <p class="text-sm text-[#015185]/85 dark:text-[#5990c0] leading-relaxed">
+                  Tạo các thẻ hỏi – đáp ngắn để ôn nhanh liều thuốc, tiêu chuẩn chẩn đoán hoặc thuật ngữ y khoa cho môn <strong>${escapeHtml(subject.name)}</strong>.
+                </p>
+                <button data-open-item-modal="flashcards" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold shadow-sm transition-all">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Tạo thẻ đầu tiên</span>
+                </button>
+              </div>
+            `;
+          } else {
+            panel.innerHTML = `
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div>
+                  <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Thẻ ghi nhớ (${c.flashcards.length})</h3>
+                  <p class="text-xs text-[#015185]/80 dark:text-[#5990c0]">Nhấn vào từng thẻ để lật xem mặt sau</p>
+                </div>
+                <button data-open-item-modal="flashcards" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl grad-steel-navy text-[#fcedd3] text-xs font-semibold">
+                  <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  <span>Thêm thẻ</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${c.flashcards.map(item => `
+                  <div class="relative group">
+                    <div data-flip-card="true" class="flip-card cursor-pointer">
+                      <div class="flip-inner">
+                        <div class="flip-face bg-[#fcedd3]/65 dark:bg-workstation-800 border border-[#cea273]/50">
+                          <span class="font-mono text-[10px] uppercase tracking-widest font-bold text-[#015185] dark:text-[#cea273] mb-2">Mặt trước</span>
+                          <p class="font-bold text-sm text-[#102a6b] dark:text-[#fcedd3]">${escapeHtml(item.title)}</p>
+                        </div>
+                        <div class="flip-face flip-back grad-navy-sand text-[#fcedd3] border border-[#cea273]/60">
+                          <span class="font-mono text-[10px] uppercase tracking-widest font-bold text-[#fcedd3]/80 mb-2">Mặt sau</span>
+                          <p class="text-sm font-medium leading-relaxed">${escapeHtml(item.detail || 'Chưa nhập mặt sau')}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <button data-delete-item="flashcards:${item.id}" type="button" class="absolute top-2.5 right-2.5 z-10 p-1.5 rounded-lg bg-white/85 dark:bg-workstation-950/85 text-[#5990c0] hover:text-[#cea273] transition-colors" title="Xóa thẻ">
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+        } else if (ui.activeWsTab === 'notes') {
+          const updatedText = c.notesUpdatedAt
+            ? `Lưu gần nhất: ${c.notesUpdatedAt}`
+            : 'Chưa có ghi chú nào được lưu';
+          panel.innerHTML = `
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-base text-[#102a6b] dark:text-[#fcedd3]">Ghi chú ôn tập · ${escapeHtml(subject.name)}</h3>
+                  <p id="notes-status" class="font-mono text-xs text-[#015185]/80 dark:text-[#5990c0]">${escapeHtml(updatedText)}</p>
+                </div>
+                <button id="btn-save-notes" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl grad-steel-navy text-[#fcedd3] text-xs font-semibold shadow-sm">
+                  <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                  <span>Lưu ghi chú</span>
+                </button>
+              </div>
+              <textarea
+                id="ws-notes-textarea"
+                rows="10"
+                placeholder="Ghi lại các điểm hay nhầm lẫn, mốc thời gian thi hoặc tóm tắt nhanh bài học..."
+                class="w-full p-4 text-sm leading-relaxed rounded-xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 bg-[#faf6ee]/80 dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:bg-white dark:focus:bg-workstation-950 focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none"
+              >${escapeHtml(c.notes || '')}</textarea>
+            </div>
+          `;
+        }
+      }
+
+      function renderApp() {
+        const dashView = document.getElementById('view-dashboard');
+        const subView = document.getElementById('view-subject');
+        if (ui.view === 'dashboard') {
+          dashView.classList.remove('hidden');
+          subView.classList.add('hidden');
+          renderStats();
+          renderYearTabs();
+          renderCategoryFilters();
+          renderSubjects();
+        } else {
+          dashView.classList.add('hidden');
+          subView.classList.remove('hidden');
+          renderSubjectWorkspace();
+        }
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('hidden');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      function openItemModal(type) {
+        document.getElementById('input-item-type').value = type;
+        document.getElementById('input-item-primary').value = '';
+        document.getElementById('input-item-secondary').value = '';
+
+        const titleEl = document.getElementById('modal-item-title');
+        const lblPrimary = document.getElementById('label-item-primary');
+        const lblSecondary = document.getElementById('label-item-secondary');
+        const wrapSub = document.getElementById('wrap-item-sub');
+        const selectSub = document.getElementById('input-item-sub');
+
+        if (type === 'quizzes') {
+          titleEl.textContent = 'Tạo khung bộ đề trắc nghiệm';
+          lblPrimary.textContent = 'Tên bộ đề (VD: Đề Giữa kỳ Y26 · Lần 1)';
+          lblSecondary.textContent = 'Ghi chú nguồn đề / phạm vi chương';
+          wrapSub.classList.remove('hidden');
+          selectSub.innerHTML = `
+            <option value="Đề Giữa kỳ">Đề Giữa kỳ</option>
+            <option value="Đề Cuối kỳ">Đề Cuối kỳ</option>
+            <option value="Ngân hàng câu hỏi">Ngân hàng câu hỏi</option>
+            <option value="Ca lâm sàng">Ca lâm sàng</option>
+          `;
+        } else if (type === 'docs') {
+          titleEl.textContent = 'Thêm mục tài liệu';
+          lblPrimary.textContent = 'Tên tài liệu / Bài giảng';
+          lblSecondary.textContent = 'Mô tả hoặc đường dẫn tham khảo';
+          wrapSub.classList.remove('hidden');
+          selectSub.innerHTML = `
+            <option value="Giáo trình PDF">Giáo trình PDF</option>
+            <option value="Slide bài giảng">Slide bài giảng</option>
+            <option value="Tóm tắt trọng tâm">Tóm tắt trọng tâm</option>
+            <option value="Liên kết Drive / Web">Liên kết Drive / Web</option>
+          `;
+        } else {
+          titleEl.textContent = 'Tạo thẻ ghi nhớ (Flashcard)';
+          lblPrimary.textContent = 'Mặt trước (Câu hỏi / Thuật ngữ)';
+          lblSecondary.textContent = 'Mặt sau (Đáp án / Giải thích ngắn)';
+          wrapSub.classList.add('hidden');
+        }
+        openModal('modal-add-item');
+      }
+
+      function bindEvents() {
+        document.getElementById('btn-home').addEventListener('click', () => {
+          ui.view = 'dashboard';
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        document.getElementById('btn-back-dashboard').addEventListener('click', () => {
+          ui.view = 'dashboard';
+          renderApp();
+        });
+
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          applyTheme();
+        });
+
+        // Auth modal triggers
+        document.getElementById('btn-open-auth').addEventListener('click', () => {
+          updateAuthUI();
+          openModal('modal-auth');
+        });
+
+        document.getElementById('tab-auth-login').addEventListener('click', () => setAuthTab('login'));
+        document.getElementById('tab-auth-signup').addEventListener('click', () => setAuthTab('signup'));
+
+        document.getElementById('form-auth').addEventListener('submit', async e => {
+          e.preventDefault();
+          if (!sbClient) return;
+          const email = document.getElementById('input-auth-email').value.trim();
+          const password = document.getElementById('input-auth-password').value;
+          const errEl = document.getElementById('auth-error-msg');
+          const infoEl = document.getElementById('auth-info-msg');
+          const submitBtn = document.getElementById('btn-auth-submit');
+
+          errEl.classList.add('hidden');
+          infoEl.classList.add('hidden');
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Đang xử lý...';
+
+          try {
+            if (authMode === 'login') {
+              const { error } = await sbClient.auth.signInWithPassword({ email, password });
+              if (error) throw error;
+              closeModal('modal-auth');
+              showToast('Đăng nhập thành công');
+            } else {
+              const { data, error } = await sbClient.auth.signUp({ email, password });
+              if (error) throw error;
+              if (data && data.session) {
+                closeModal('modal-auth');
+                showToast('Tạo tài khoản & đăng nhập thành công');
+              } else {
+                infoEl.textContent = 'Đã tạo tài khoản! Hãy kiểm tra hộp thư email để xác nhận trước khi đăng nhập.';
+                infoEl.classList.remove('hidden');
+              }
+            }
+          } catch (err) {
+            errEl.textContent = err && err.message ? err.message : 'Có lỗi xảy ra, vui lòng thử lại.';
+            errEl.classList.remove('hidden');
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = authMode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản mới';
+          }
+        });
+
+        document.getElementById('btn-force-sync').addEventListener('click', async () => {
+          await pushStateToCloud(false);
+        });
+
+        document.getElementById('btn-sign-out').addEventListener('click', async () => {
+          if (!sbClient) return;
+          try {
+            await sbClient.auth.signOut();
+            currentUser = null;
+            updateAuthUI();
+            closeModal('modal-auth');
+            showToast('Đã đăng xuất');
+          } catch (e) {
+            showToast('Không thể đăng xuất lúc này');
+          }
+        });
+
+        // Search inputs
+        const desktopSearch = document.getElementById('global-search');
+        const mobileSearch = document.getElementById('mobile-search');
+        const clearBtn = document.getElementById('btn-clear-search');
+
+        function handleSearchInput(val) {
+          ui.searchQuery = val;
+          if (desktopSearch.value !== val) desktopSearch.value = val;
+          if (mobileSearch.value !== val) mobileSearch.value = val;
+          clearBtn.classList.toggle('hidden', !val);
+          if (ui.view !== 'dashboard') {
+            ui.view = 'dashboard';
+          }
+          renderApp();
+        }
+
+        desktopSearch.addEventListener('input', e => handleSearchInput(e.target.value));
+        mobileSearch.addEventListener('input', e => handleSearchInput(e.target.value));
+        clearBtn.addEventListener('click', () => handleSearchInput(''));
+
+        // Year tabs delegation
+        document.getElementById('year-tabs').addEventListener('click', e => {
+          const btn = e.target.closest('[data-year]');
+          if (!btn) return;
+          ui.activeYear = btn.getAttribute('data-year');
+          renderApp();
+        });
+
+        // Category filter delegation
+        document.getElementById('category-filters').addEventListener('click', e => {
+          const btn = e.target.closest('[data-category]');
+          if (!btn) return;
+          ui.activeCategory = btn.getAttribute('data-category');
+          renderApp();
+        });
+
+        // Subject grid delegation (open subject, toggle star, reset filters)
+        document.getElementById('subjects-container').addEventListener('click', e => {
+          const emptyAddBtn = e.target.closest('#btn-empty-add-subject');
+          if (emptyAddBtn) {
+            if (ui.activeYear !== 'ALL') {
+              document.getElementById('input-subject-year').value = ui.activeYear;
+            }
+            document.getElementById('input-subject-name').value = '';
+            openModal('modal-add-subject');
+            return;
+          }
+
+          const resetBtn = e.target.closest('#btn-reset-filters');
+          if (resetBtn) {
+            ui.activeYear = 'ALL';
+            ui.activeCategory = 'Tất cả';
+            handleSearchInput('');
+            return;
+          }
+
+          const starBtn = e.target.closest('[data-star-id]');
+          if (starBtn) {
+            e.stopPropagation();
+            const id = starBtn.getAttribute('data-star-id');
+            if (state.starred[id]) {
+              delete state.starred[id];
+              showToast('Đã bỏ gắn sao môn học');
+            } else {
+              state.starred[id] = true;
+              showToast('Đã gắn sao môn học ưu tiên');
+            }
+            saveState();
+            renderApp();
+            return;
+          }
+
+          const card = e.target.closest('[data-open-subject]');
+          if (card) {
+            ui.activeSubjectId = card.getAttribute('data-open-subject');
+            ui.activeWsTab = 'quizzes';
+            ui.view = 'subject';
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+
+        // Workspace header actions
+        document.getElementById('ws-btn-star').addEventListener('click', () => {
+          if (!ui.activeSubjectId) return;
+          if (state.starred[ui.activeSubjectId]) {
+            delete state.starred[ui.activeSubjectId];
+            showToast('Đã bỏ gắn sao môn học');
+          } else {
+            state.starred[ui.activeSubjectId] = true;
+            showToast('Đã gắn sao môn học ưu tiên');
+          }
+          saveState();
+          renderSubjectWorkspace();
+        });
+
+        document.getElementById('ws-btn-delete-subject').addEventListener('click', () => {
+          if (!ui.activeSubjectId) return;
+          state.subjects = state.subjects.filter(s => s.id !== ui.activeSubjectId);
+          delete state.starred[ui.activeSubjectId];
+          delete state.content[ui.activeSubjectId];
+          saveState();
+          ui.activeSubjectId = null;
+          ui.view = 'dashboard';
+          renderApp();
+          showToast('Đã xóa môn học tùy chỉnh');
+        });
+
+        // Workspace tabs
+        document.querySelectorAll('.ws-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ui.activeWsTab = btn.getAttribute('data-ws-tab');
+            renderSubjectWorkspace();
+          });
+        });
+
+        // Workspace panel delegation
+        document.getElementById('ws-panel-container').addEventListener('click', e => {
+          const openItemBtn = e.target.closest('[data-open-item-modal]');
+          if (openItemBtn) {
+            openItemModal(openItemBtn.getAttribute('data-open-item-modal'));
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-item]');
+          if (delBtn && ui.activeSubjectId) {
+            e.stopPropagation();
+            const [bucket, itemId] = delBtn.getAttribute('data-delete-item').split(':');
+            const c = getSubjectContent(ui.activeSubjectId);
+            if (Array.isArray(c[bucket])) {
+              c[bucket] = c[bucket].filter(x => x.id !== itemId);
+              saveState();
+              renderSubjectWorkspace();
+              showToast('Đã xóa mục khỏi môn học');
+            }
+            return;
+          }
+
+          const flipEl = e.target.closest('[data-flip-card]');
+          if (flipEl) {
+            flipEl.classList.toggle('flipped');
+            return;
+          }
+
+          const saveNotesBtn = e.target.closest('#btn-save-notes');
+          if (saveNotesBtn && ui.activeSubjectId) {
+            const ta = document.getElementById('ws-notes-textarea');
+            const c = getSubjectContent(ui.activeSubjectId);
+            c.notes = ta ? ta.value : '';
+            c.notesUpdatedAt = new Date().toLocaleString('vi-VN');
+            saveState();
+            const statusEl = document.getElementById('notes-status');
+            if (statusEl) statusEl.textContent = `Lưu gần nhất: ${c.notesUpdatedAt}`;
+            showToast('Đã lưu ghi chú ôn tập');
+          }
+        });
+
+        // Open modals
+        document.getElementById('btn-open-add-subject').addEventListener('click', () => {
+          if (ui.activeYear !== 'ALL') {
+            document.getElementById('input-subject-year').value = ui.activeYear;
+          }
+          document.getElementById('input-subject-name').value = '';
+          openModal('modal-add-subject');
+        });
+
+        document.getElementById('btn-backup-modal').addEventListener('click', () => {
+          openModal('modal-backup');
+        });
+
+        // Close modals
+        document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            closeModal(btn.getAttribute('data-close-modal'));
+          });
+        });
+
+        ['modal-auth', 'modal-add-subject', 'modal-add-item', 'modal-backup'].forEach(modalId => {
+          document.getElementById(modalId).addEventListener('click', e => {
+            if (e.target.id === modalId) closeModal(modalId);
+          });
+        });
+
+        // Form: Add Subject
+        document.getElementById('form-add-subject').addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('input-subject-name').value.trim();
+          const year = document.getElementById('input-subject-year').value;
+          const semester = document.getElementById('input-subject-semester').value;
+          const category = document.getElementById('input-subject-category').value;
+          if (!name) return;
+
+          const newSub = {
+            id: 'custom-' + Date.now(),
+            year,
+            semester,
+            category,
+            icon: 'book-marked',
+            name,
+            desc: 'Môn học tùy chỉnh do bạn thêm vào lộ trình ôn tập.',
+            custom: true
+          };
+          state.subjects.push(newSub);
+          saveState();
+          closeModal('modal-add-subject');
+          ui.activeYear = year;
+          ui.view = 'dashboard';
+          renderApp();
+          showToast(`Đã thêm môn "${name}" vào ${year}`);
+        });
+
+        // Form: Add Content Item
+        document.getElementById('form-add-item').addEventListener('submit', e => {
+          e.preventDefault();
+          if (!ui.activeSubjectId) return;
+          const type = document.getElementById('input-item-type').value;
+          const primary = document.getElementById('input-item-primary').value.trim();
+          const secondary = document.getElementById('input-item-secondary').value.trim();
+          const sub = document.getElementById('input-item-sub').value;
+          if (!primary) return;
+
+          const c = getSubjectContent(ui.activeSubjectId);
+          c[type].push({
+            id: 'item-' + Date.now(),
+            title: primary,
+            detail: secondary,
+            sub: type === 'flashcards' ? '' : sub
+          });
+          saveState();
+          closeModal('modal-add-item');
+          renderSubjectWorkspace();
+          showToast('Đã thêm nội dung mới vào môn học');
+        });
+
+        // Backup / Restore
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'medstudy_y1_y6_backup.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('Đã tải xuống file sao lưu JSON');
+        });
+
+        document.getElementById('input-import-json').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || '{}'));
+              if (!Array.isArray(parsed.subjects)) {
+                showToast('File JSON không đúng định dạng MedStudy');
+                return;
+              }
+              state = {
+                subjects: parsed.subjects,
+                starred: parsed.starred || {},
+                content: parsed.content || {},
+                theme: parsed.theme === 'dark' ? 'dark' : 'light'
+              };
+              saveState();
+              applyTheme();
+              ui.view = 'dashboard';
+              renderApp();
+              closeModal('modal-backup');
+              showToast('Đã khôi phục dữ liệu thành công');
+            } catch (err) {
+              showToast('Không thể đọc file JSON này');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('btn-reset-default').addEventListener('click', () => {
+          state = createInitialState();
+          saveState();
+          applyTheme();
+          ui.view = 'dashboard';
+          ui.activeYear = 'ALL';
+          ui.activeCategory = 'Tất cả';
+          renderApp();
+          closeModal('modal-backup');
+          showToast('Đã xóa toàn bộ dữ liệu về trạng thái trống');
+        });
+      }
+
+      // Init
+      applyTheme();
+      bindEvents();
+      renderApp();
+      initHeroWave();
+      initSupabaseSession();
+    })();
+  </script>
+</body>
+</html>
