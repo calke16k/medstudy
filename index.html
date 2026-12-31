@@ -159,9 +159,6 @@
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span class="hidden sm:inline">Thêm môn</span>
         </button>
-        <button id="btn-backup-modal" type="button" class="p-2 rounded-xl border border-[#102a6b]/15 dark:border-[#5990c0]/25 bg-white/80 dark:bg-workstation-800/80 text-[#015185] dark:text-[#5990c0] hover:border-[#cea273] hover:text-[#102a6b] dark:hover:text-[#fcedd3] transition-colors" title="Sao lưu / Khôi phục dữ liệu">
-          <i data-lucide="database" class="w-4 h-4"></i>
-        </button>
         <button id="btn-theme-toggle" type="button" class="p-2 rounded-xl border border-[#102a6b]/15 dark:border-[#5990c0]/25 bg-white/80 dark:bg-workstation-800/80 text-[#015185] dark:text-[#cea273] hover:border-[#cea273] hover:text-[#102a6b] dark:hover:text-[#fcedd3] transition-colors" title="Đổi giao diện Sáng / Tối">
           <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
@@ -360,7 +357,7 @@
       <div id="auth-not-configured" class="hidden p-5 space-y-3">
         <div class="p-3.5 rounded-xl bg-[#fcedd3]/80 dark:bg-workstation-800 border border-[#cea273]/50 text-xs text-[#102a6b] dark:text-[#fcedd3] leading-relaxed">
           <p class="font-bold mb-1">Chưa dán khóa kết nối Supabase</p>
-          <p>Để bật đăng nhập và lưu tiến trình riêng theo từng tài khoản trên Netlify, bạn chỉ cần mở file <code class="font-mono font-bold">index.html</code> và dán <strong>SUPABASE_URL</strong> cùng <strong>SUPABASE_ANON_KEY</strong> vào 2 dòng cấu hình ở đầu đoạn script.</p>
+          <p>Để bật đăng nhập và lưu tiến trình riêng theo từng tài khoản trên Netlify, hãy tạo 1 file <code class="font-mono font-bold">config.js</code> nằm cùng thư mục với <code class="font-mono font-bold">index.html</code> trên GitHub chứa <strong>SUPABASE_URL</strong> và <strong>SUPABASE_ANON_KEY</strong> của bạn.</p>
         </div>
         <p class="text-xs text-[#015185] dark:text-[#5990c0]">Trong lúc chưa kết nối Supabase, mọi thao tác thêm môn và ghi chú vẫn được lưu tạm trên trình duyệt này.</p>
         <div class="flex justify-end pt-1">
@@ -504,39 +501,6 @@
     </div>
   </div>
 
-  <!-- MODAL: Backup / Restore JSON -->
-  <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-[#060f24]/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-workstation-900 rounded-2xl border border-[#102a6b]/15 dark:border-[#5990c0]/30 w-full max-w-md shadow-2xl overflow-hidden">
-      <div class="h-1 w-full grad-navy-sand"></div>
-      <div class="px-5 py-4 border-b border-[#102a6b]/10 dark:border-[#5990c0]/20 flex items-center justify-between">
-        <h3 class="font-black text-base uppercase tracking-tight text-[#102a6b] dark:text-[#fcedd3]">Sao lưu & Khôi phục dữ liệu</h3>
-        <button data-close-modal="modal-backup" type="button" class="p-1 text-[#5990c0] hover:text-[#102a6b] dark:hover:text-[#fcedd3]">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div class="p-5 space-y-4">
-        <p class="text-xs text-[#015185] dark:text-[#5990c0] leading-relaxed">
-          Xuất toàn bộ danh sách môn học, đánh dấu sao, bộ đề, tài liệu và ghi chú của bạn thành file JSON để mang sang máy khác hoặc lưu trữ lâu dài.
-        </p>
-        <div class="grid grid-cols-1 gap-2.5">
-          <button id="btn-export-json" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl grad-steel-navy hover:opacity-95 text-[#fcedd3] text-sm font-semibold transition-all">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Tải xuống bản sao lưu (.json)</span>
-          </button>
-          <label class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/35 hover:border-[#cea273] text-[#102a6b] dark:text-[#fcedd3] text-sm font-medium cursor-pointer transition-colors">
-            <i data-lucide="upload" class="w-4 h-4 text-[#015185] dark:text-[#cea273]"></i>
-            <span>Nhập lại từ file JSON</span>
-            <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
-          </label>
-          <button id="btn-reset-default" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-[#015185] dark:text-[#cea273] hover:bg-[#fcedd3]/70 dark:hover:bg-workstation-800 transition-colors mt-1">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span>Xóa toàn bộ dữ liệu về trạng thái trống</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-16 opacity-0 pointer-events-none transition-all duration-300">
     <div class="px-4 py-2.5 rounded-xl bg-[#102a6b] dark:bg-[#fcedd3] text-[#fcedd3] dark:text-[#102a6b] text-xs sm:text-sm font-semibold shadow-xl border border-[#cea273]/50 flex items-center gap-2">
@@ -550,11 +514,11 @@
       'use strict';
 
       // ============================================================
-      // CẤU HÌNH SUPABASE (Dán Project URL và Anon Key của bạn vào đây)
+      // CẤU HÌNH SUPABASE: Tự động đọc từ file config.js trên GitHub/Netlify
+      // (Bạn chỉ cần tạo file config.js 1 lần duy nhất, các lần sau chỉ việc dán index.html mới)
       // ============================================================
-      const SUPABASE_URL = 'https://ujxfuudvkhmlcmqibfzv.supabase.co';
-      const SUPABASE_ANON_KEY = 'sb_publishable_WVq7wUlOO8LCFBXxbzDoFQ_kCvLghlQ';
-      // ============================================================
+      const FALLBACK_SUPABASE_URL = 'YOUR_SUPABASE_URL';
+      const FALLBACK_SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
 
       const STORAGE_KEY = 'medstudy_y1_y6_state_v2';
 
@@ -581,20 +545,50 @@
 
       const DEFAULT_SUBJECTS = [];
 
-      const isSupabaseConfigured =
-        typeof SUPABASE_URL === 'string' &&
-        SUPABASE_URL.startsWith('https://') &&
-        typeof SUPABASE_ANON_KEY === 'string' &&
-        SUPABASE_ANON_KEY.length > 20 &&
-        window.supabase &&
-        typeof window.supabase.createClient === 'function';
-
       let sbClient = null;
-      if (isSupabaseConfigured) {
-        try {
-          sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        } catch (e) {
-          sbClient = null;
+
+      function setupSupabaseClient() {
+        const cfg = window.MEDSTUDY_CONFIG || {};
+        const url = cfg.SUPABASE_URL || FALLBACK_SUPABASE_URL;
+        const key = cfg.SUPABASE_ANON_KEY || FALLBACK_SUPABASE_ANON_KEY;
+        const ok =
+          typeof url === 'string' &&
+          url.startsWith('https://') &&
+          typeof key === 'string' &&
+          key.length > 20 &&
+          window.supabase &&
+          typeof window.supabase.createClient === 'function';
+        if (ok) {
+          try {
+            sbClient = window.supabase.createClient(url, key);
+          } catch (e) {
+            sbClient = null;
+          }
+        }
+      }
+
+      function bootstrapSupabase() {
+        const host = window.location.hostname || '';
+        const shouldLoadExternalConfig =
+          window.location.protocol === 'https:' &&
+          host.length > 0 &&
+          !/localhost|127\.0\.0\.1|googleusercontent|canvas/i.test(host);
+
+        if (shouldLoadExternalConfig && !window.MEDSTUDY_CONFIG) {
+          const s = document.createElement('script');
+          s.src = './config.js';
+          s.onload = () => {
+            setupSupabaseClient();
+            initSupabaseSession();
+          };
+          s.onerror = () => {
+            setupSupabaseClient();
+            initSupabaseSession();
+          };
+          document.head.appendChild(s);
+        } else {
+          setupSupabaseClient();
+          initSupabaseSession();
         }
       }
 
@@ -1708,10 +1702,6 @@
           openModal('modal-add-subject');
         });
 
-        document.getElementById('btn-backup-modal').addEventListener('click', () => {
-          openModal('modal-backup');
-        });
-
         // Close modals
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -1719,7 +1709,7 @@
           });
         });
 
-        ['modal-auth', 'modal-add-subject', 'modal-add-item', 'modal-backup'].forEach(modalId => {
+        ['modal-auth', 'modal-add-subject', 'modal-add-item'].forEach(modalId => {
           document.getElementById(modalId).addEventListener('click', e => {
             if (e.target.id === modalId) closeModal(modalId);
           });
@@ -1776,62 +1766,6 @@
           showToast('Đã thêm nội dung mới vào môn học');
         });
 
-        // Backup / Restore
-        document.getElementById('btn-export-json').addEventListener('click', () => {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = 'medstudy_y1_y6_backup.json';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast('Đã tải xuống file sao lưu JSON');
-        });
-
-        document.getElementById('input-import-json').addEventListener('change', e => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              const parsed = JSON.parse(String(reader.result || '{}'));
-              if (!Array.isArray(parsed.subjects)) {
-                showToast('File JSON không đúng định dạng MedStudy');
-                return;
-              }
-              state = {
-                subjects: parsed.subjects,
-                starred: parsed.starred || {},
-                content: parsed.content || {},
-                theme: parsed.theme === 'dark' ? 'dark' : 'light'
-              };
-              saveState();
-              applyTheme();
-              ui.view = 'dashboard';
-              renderApp();
-              closeModal('modal-backup');
-              showToast('Đã khôi phục dữ liệu thành công');
-            } catch (err) {
-              showToast('Không thể đọc file JSON này');
-            }
-          };
-          reader.readAsText(file);
-          e.target.value = '';
-        });
-
-        document.getElementById('btn-reset-default').addEventListener('click', () => {
-          state = createInitialState();
-          saveState();
-          applyTheme();
-          ui.view = 'dashboard';
-          ui.activeYear = 'ALL';
-          ui.activeCategory = 'Tất cả';
-          renderApp();
-          closeModal('modal-backup');
-          showToast('Đã xóa toàn bộ dữ liệu về trạng thái trống');
-        });
       }
 
       // Init
@@ -1839,7 +1773,7 @@
       bindEvents();
       renderApp();
       initHeroWave();
-      initSupabaseSession();
+      bootstrapSupabase();
     })();
   </script>
 </body>
