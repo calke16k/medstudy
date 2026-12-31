@@ -246,7 +246,7 @@
 
       <!-- Filter Bar -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-        <div id="category-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <div id="category-filters" class="flex flex-wrap items-center gap-2 pb-1">
           <!-- Rendered by JS -->
         </div>
         <div class="flex items-center gap-2 font-mono text-xs text-[#015185] dark:text-[#5990c0]">
@@ -282,7 +282,7 @@
             <div>
               <div class="flex flex-wrap items-center gap-2 mb-1">
                 <span id="ws-year-badge" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#102a6b] text-[#fcedd3] dark:bg-[#cea273] dark:text-[#102a6b]">Y1</span>
-                <span id="ws-category-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#fcedd3] dark:bg-workstation-800 text-[#102a6b] dark:text-[#fcedd3] border border-[#cea273]/40">Y học cơ sở</span>
+                <span id="ws-category-badge" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#fcedd3] dark:bg-workstation-800 text-[#102a6b] dark:text-[#fcedd3] border border-[#cea273]/40">Kiến thức cơ bản</span>
                 <span id="ws-semester-badge" class="font-mono text-xs text-[#015185] dark:text-[#5990c0]">Học kỳ 1</span>
               </div>
               <h1 id="ws-title" class="text-xl sm:text-2xl font-black tracking-tight text-[#102a6b] dark:text-white">Tên môn học</h1>
@@ -448,12 +448,12 @@
         <div>
           <label for="input-subject-category" class="block text-xs font-bold uppercase tracking-wide text-[#015185] dark:text-[#5990c0] mb-1.5">Nhóm học phần</label>
           <select id="input-subject-category" class="w-full px-3 py-2.5 text-sm rounded-xl border border-[#102a6b]/20 dark:border-[#5990c0]/30 bg-[#faf6ee] dark:bg-workstation-950 text-[#102a6b] dark:text-[#fcedd3] focus:border-[#015185] dark:focus:border-[#cea273] focus:outline-none">
-            <option value="Đại cương">Đại cương</option>
-            <option value="Y học cơ sở">Y học cơ sở</option>
-            <option value="Tiền lâm sàng">Tiền lâm sàng</option>
-            <option value="Lâm sàng">Lâm sàng</option>
-            <option value="Chuyên khoa">Chuyên khoa</option>
-            <option value="Tốt nghiệp">Tốt nghiệp & Nội trú</option>
+            <option value="Kiến thức cơ bản">Kiến thức cơ bản</option>
+            <option value="Kiến thức cơ sở ngành">Kiến thức cơ sở ngành</option>
+            <option value="Kiến thức chuyên ngành">Kiến thức chuyên ngành</option>
+            <option value="Kiến thức khác">Kiến thức khác</option>
+            <option value="Học phần chuyên về kỹ năng">Học phần chuyên về kỹ năng</option>
+            <option value="Học phần đồ án/luận văn tốt nghiệp">Học phần đồ án/luận văn tốt nghiệp</option>
           </select>
         </div>
         <div class="flex items-center justify-end gap-2 pt-2">
@@ -535,12 +535,12 @@
       const CATEGORIES = [
         'Tất cả',
         'Đã gắn sao',
-        'Đại cương',
-        'Y học cơ sở',
-        'Tiền lâm sàng',
-        'Lâm sàng',
-        'Chuyên khoa',
-        'Tốt nghiệp'
+        'Kiến thức cơ bản',
+        'Kiến thức cơ sở ngành',
+        'Kiến thức chuyên ngành',
+        'Kiến thức khác',
+        'Học phần chuyên về kỹ năng',
+        'Học phần đồ án/luận văn tốt nghiệp'
       ];
 
       const DEFAULT_SUBJECTS = [];
